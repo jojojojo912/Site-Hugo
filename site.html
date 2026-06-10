@@ -90,7 +90,7 @@ nav{position:sticky;top:0;z-index:200;background:rgba(245,241,235,.94);backdrop-
 .pc-badge{position:absolute;top:12px;right:12px;background:var(--green);color:white;border-radius:20px;font-size:.58rem;font-weight:800;padding:2px 8px;letter-spacing:.5px}
 
 /* ── ABOUT ────────────────────────────────────── */
-#about{padding:48px 32px;max-width:780px;margin:0 auto}
+#about{padding:48px 32px;max-width:860px;margin:0 auto}
 .ab-hero{margin-bottom:40px}
 .ab-hero .eye{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
 .ab-hero h1{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3rem);letter-spacing:-2px;line-height:1.05;margin-bottom:16px}
@@ -99,6 +99,33 @@ nav{position:sticky;top:0;z-index:200;background:rgba(245,241,235,.94);backdrop-
 .ab-hero p,.ab-sec p{color:var(--ink2);font-size:.9rem;line-height:1.75;margin-bottom:14px}
 .ab-sec{margin-bottom:40px}
 .ab-sec h2{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.3rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+
+/* prototype banner */
+.proto-banner{background:linear-gradient(135deg,rgba(233,162,59,.12),rgba(124,58,237,.08));border:2px solid var(--amber);border-radius:14px;padding:20px 22px;margin-bottom:32px;display:flex;gap:14px;align-items:flex-start}
+.proto-icon{font-size:2rem;flex-shrink:0;margin-top:2px}
+.proto-banner h3{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1rem;margin-bottom:6px;color:var(--amber)}
+.proto-banner p{font-size:.83rem;color:var(--ink2);line-height:1.65;margin:0}
+
+/* project showcase grid */
+.proj-showcase{display:flex;flex-direction:column;gap:20px;margin-bottom:12px}
+.pshow-card{background:var(--bg2);border:1.5px solid var(--bdr);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.pshow-head{padding:16px 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--bdr2)}
+.pshow-icon{font-size:2rem;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex-shrink:0}
+.pshow-meta h3{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1rem;margin-bottom:3px}
+.pshow-meta p{font-size:.73rem;color:var(--ink2);line-height:1.4}
+.pshow-diff{font-size:.6rem;font-weight:700;padding:2px 8px;border-radius:20px;color:white;margin-top:5px;display:inline-block;letter-spacing:.3px}
+.pshow-body{padding:14px 18px 16px}
+.pshow-body > p{font-size:.8rem;color:var(--ink2);line-height:1.6;margin-bottom:14px}
+.parts-row{display:flex;flex-wrap:wrap;gap:8px}
+.part-chip{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 6px;border-radius:8px;border:1.5px solid var(--bdr);background:var(--bg3);font-size:.7rem;font-weight:600;color:var(--ink)}
+.part-chip .pc-ico{font-size:1rem}
+.part-chip .pc-tag{font-size:.55rem;font-family:'Space Mono';color:var(--ink3);display:block;line-height:1}
+
+/* device visual mini */
+.device-visual{display:flex;align-items:center;justify-content:center;padding:12px 0 6px;gap:14px;flex-wrap:wrap}
+.dv-shell{border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;position:relative}
+.dv-label{font-size:.58rem;font-family:'Space Mono';color:var(--ink3);text-align:center;margin-top:4px;letter-spacing:.5px}
+
 .ab-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px;margin-bottom:20px}
 .acard{background:var(--bg2);border:1.5px solid var(--bdr);border-radius:13px;padding:18px 16px}
 .acard .ai{font-size:2rem;margin-bottom:9px;display:block}
@@ -157,94 +184,26 @@ nav{position:sticky;top:0;z-index:200;background:rgba(245,241,235,.94);backdrop-
 .slot-zone.wrong{border-color:var(--red);background:rgba(230,57,70,.08);animation:shk .3s}
 .slot-label{position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);font-size:.57rem;color:var(--blue);font-family:'Space Mono',monospace;white-space:nowrap}
 
-/* ─────────────────────────────────────────────
-   WIRE MECHANIC V4 — "Click-to-Connect"
-   
-   Two-phase click system:
-   1. Click a terminal node → it enters SELECTED state (amber glow ring)
-   2. Click the matching destination node → wire draws permanently on canvas
-   
-   Visual language:
-   - Terminal nodes: colored filled circles with label badge on hover
-   - SELECTED: amber ring pulse animation, cursor changes
-   - WIRED: green fill, checkmark, pointer-events off
-   - WRONG click: red flash + shake, resets selection
-   - Canvas draws permanent bezier between connected pairs
-   - Wire label badge drawn at arc midpoint
-   - Instruction list on right tracks progress with color-coded rows
-───────────────────────────────────────────── */
-
-/* wire panel wrapper */
+/* wire panel */
 .wire-wrap{display:flex;gap:20px;align-items:flex-start;padding:16px;flex-wrap:wrap;justify-content:center;width:100%}
 .wire-diagram{position:relative;flex-shrink:0}
 .wire-diagram-title{font-size:.68rem;color:var(--ink2);font-family:'Space Mono',monospace;margin-bottom:10px;text-align:center;letter-spacing:.5px}
 .wire-board{position:relative;border-radius:10px;border:2px solid var(--bdr);background:var(--bg3)}
 
 /* terminal nodes */
-.tnode{
-  position:absolute;
-  width:28px;height:28px;border-radius:50%;
-  border:3px solid var(--tc,#888);
-  background:var(--bg2);
-  cursor:pointer;z-index:20;
-  transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 2px 8px rgba(0,0,0,.2);
-}
-.tnode:hover:not(.wired){
-  transform:scale(1.3);
-  box-shadow:0 4px 14px rgba(0,0,0,.28);
-  z-index:25;
-}
-/* tooltip on hover */
-.tnode::after{
-  content:attr(data-lbl);
-  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
-  font-size:.55rem;font-family:'Space Mono',monospace;
-  background:var(--bg2);border:1px solid var(--bdr);color:var(--ink);
-  padding:3px 7px;border-radius:5px;white-space:nowrap;
-  pointer-events:none;opacity:0;transition:opacity .12s;
-  box-shadow:0 2px 8px rgba(0,0,0,.15);
-}
+.tnode{position:absolute;width:28px;height:28px;border-radius:50%;border:3px solid var(--tc,#888);background:var(--bg2);cursor:pointer;z-index:20;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.tnode:hover:not(.wired){transform:scale(1.3);box-shadow:0 4px 14px rgba(0,0,0,.28);z-index:25}
+.tnode::after{content:attr(data-lbl);position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:.55rem;font-family:'Space Mono',monospace;background:var(--bg2);border:1px solid var(--bdr);color:var(--ink);padding:3px 7px;border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .tnode:hover:not(.wired)::after{opacity:1}
-
-/* SELECTED state — amber pulse ring */
-.tnode.sel{
-  background:var(--amber) !important;
-  border-color:white !important;
-  transform:scale(1.25) !important;
-  animation:tpulse .65s infinite !important;
-  cursor:crosshair !important;
-  z-index:26 !important;
-}
-/* WIRED state — green, disabled */
-.tnode.wired{
-  background:var(--green) !important;
-  border-color:var(--green) !important;
-  cursor:default !important;
-  pointer-events:none;
-  transform:scale(1) !important;
-  animation:none !important;
-}
-/* WRONG flash */
-.tnode.bad{
-  background:var(--red) !important;
-  border-color:var(--red) !important;
-  animation:badflash .4s ease !important;
-}
-/* section labels inside board */
+.tnode.sel{background:var(--amber)!important;border-color:white!important;transform:scale(1.25)!important;animation:tpulse .65s infinite!important;cursor:crosshair!important;z-index:26!important}
+.tnode.wired{background:var(--green)!important;border-color:var(--green)!important;cursor:default!important;pointer-events:none;transform:scale(1)!important;animation:none!important}
+.tnode.bad{background:var(--red)!important;border-color:var(--red)!important;animation:badflash .4s ease!important}
 .t-lbl{position:absolute;font-size:.55rem;font-family:'Space Mono',monospace;color:var(--ink3);letter-spacing:.5px;pointer-events:none}
 
 /* wire instruction list */
 .wire-list{display:flex;flex-direction:column;gap:7px;min-width:175px}
 .wire-list-title{font-size:.62rem;font-family:'Space Grotesk',sans-serif;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
-.wrow{
-  display:flex;align-items:center;gap:8px;
-  padding:8px 11px;border-radius:8px;
-  background:var(--bg2);border:1.5px solid var(--bdr);
-  font-size:.73rem;transition:all .22s;
-  --wc:#888;
-}
+.wrow{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:8px;background:var(--bg2);border:1.5px solid var(--bdr);font-size:.73rem;transition:all .22s;--wc:#888}
 .wrow.active{border-color:var(--amber);background:rgba(233,162,59,.06);animation:rowpulse 1.1s infinite}
 .wrow.done{border-color:rgba(42,157,143,.4);background:rgba(42,157,143,.07)}
 .wrow .wdot{width:12px;height:12px;border-radius:50%;background:var(--wc);flex-shrink:0;transition:background .2s}
@@ -419,10 +378,21 @@ nav{position:sticky;top:0;z-index:200;background:rgba(245,241,235,.94);backdrop-
     <p>Cada projeto combina três mecânicas em sequência obrigatória: montar as peças arrastando, conectar fios clicando nos terminais elétricos, e ligar na tomada. Você não pula etapas — igual à vida real.</p>
     <p>Cada curiosidade é baseada em física e engenharia verificada. Não simplificamos além do que preserva a essência verdadeira do princípio.</p>
   </div>
+
+  <!-- PROTOTYPE BANNER -->
+  <div class="proto-banner">
+    <span class="proto-icon">🧪</span>
+    <div>
+      <h3>Este site é um protótipo experimental</h3>
+      <p>Montando & Aprendendo foi criado para explorar <strong>o que é possível fazer em HTML puro</strong> como ferramenta de ensino sobre automação e eletrônica doméstica. É um experimento técnico e educacional — não um produto finalizado. O objetivo foi testar até onde dá pra chegar com HTML, CSS e JavaScript sem frameworks externos: simulações interativas, mecânicas de arrastar e soltar, fiação por clique e feedback em tempo real, tudo rodando direto no navegador.</p>
+    </div>
+  </div>
+
   <div class="ab-sec">
     <h2>🎯 Objetivo</h2>
     <p>Desmistificar automação e engenharia elétrica mostrando que micro-ondas, geladeiras e rádios são sistemas compreensíveis feitos de peças com funções claras. Projetado para estudantes de técnico, curiosos e qualquer um que já desmontou algo só para ver como funciona.</p>
   </div>
+
   <div class="ab-sec">
     <h2>⚙️ As Três Mecânicas</h2>
     <div class="mechs">
@@ -431,19 +401,14 @@ nav{position:sticky;top:0;z-index:200;background:rgba(245,241,235,.94);backdrop-
       <div class="mech"><span class="mi">🔌</span><div><h3>Ligar na Tomada</h3><p>Com hardware e fios prontos, clique na tomada para energizar o aparelho e completar o projeto.</p></div></div>
     </div>
   </div>
+
+  <!-- PROJECTS SHOWCASE -->
   <div class="ab-sec">
-    <h2>📦 Projetos</h2>
-    <div class="ab-cards">
-      <div class="acard"><span class="ai">📱</span><h3>Controle Remoto</h3><p>IR, LED 940nm, protocolo NEC.</p></div>
-      <div class="acard"><span class="ai">📺</span><h3>Televisor LED</h3><p>LCD, backlight, HDMI, PSU.</p></div>
-      <div class="acard"><span class="ai">☕</span><h3>Cafeteira</h3><p>Boiler, bomba 9 bar, efeito Joule.</p></div>
-      <div class="acard"><span class="ai">🧊</span><h3>Geladeira</h3><p>Ciclo de refrigeração, R-134a.</p></div>
-      <div class="acard"><span class="ai">🍳</span><h3>Fogão Elétrico</h3><p>Vitrocerâmico, nichrome, PWM.</p></div>
-      <div class="acard"><span class="ai">📦</span><h3>Micro-ondas</h3><p>Magnetron 2,45GHz, Faraday.</p></div>
-      <div class="acard"><span class="ai">🚿</span><h3>Chuveiro</h3><p>Resistência blindada, pressostat.</p></div>
-      <div class="acard"><span class="ai">📻</span><h3>Rádio AM/FM</h3><p>Antena, circuito LC, amplificador.</p></div>
-    </div>
+    <h2>📦 Os 8 Projetos</h2>
+    <p>Clique em qualquer projeto na tela inicial para montar. Cada um tem suas peças reais com funções específicas:</p>
+    <div class="proj-showcase" id="projShowcase"></div>
   </div>
+
   <div class="ab-cta">
     <h3>Pronto para montar?</h3>
     <p>Sem pré-requisitos, só curiosidade.</p>
@@ -547,6 +512,7 @@ function toggleTheme(){
 const P={
 remote:{
   name:"Controle Remoto",icon:"📱",color:"#3B82C4",diff:"Fácil",
+  desc:"Um controle infravermelho encoda cada botão como pulsos de luz invisível a 38kHz. Por trás de algo tão simples há protocolo NEC, semicondutores GaAs e gerenciamento de bateria.",
   guideTitle:"Controle IR",gpSub:"Montar · Cabear · Ligar",
   sIco:"📱",sTtl:"Controle Montado!",
   sMsg:"Você montou um controle infravermelho! Por trás de cada botão há um chip codificando pulsos de luz invisível a 38kHz.",
@@ -585,6 +551,7 @@ remote:{
 },
 tv:{
   name:"Televisor LED",icon:"📺",color:"#1D4ED8",diff:"Médio",
+  desc:"Uma TV LED moderna é uma pilha de tecnologias: painel LCD com TFTs individuais por pixel, backlight de LEDs, processamento HDCP e amplificação de áudio em uma única placa.",
   guideTitle:"TV LED 32\"",gpSub:"Montar · Cabear · Ligar",
   sIco:"📺",sTtl:"TV Montada!",
   sMsg:"TV montada! O painel LCD não emite luz — o backlight LED ilumina cada pixel que filtra as cores RGB.",
@@ -623,12 +590,13 @@ tv:{
 },
 coffee:{
   name:"Cafeteira Elétrica",icon:"☕",color:"#B45309",diff:"Médio",
+  desc:"A cafeteira espresso usa pressão de 9 bar gerada por uma bomba ULKA e aquecimento por efeito Joule para extrair os compostos aromáticos do café em 25-30 segundos.",
   guideTitle:"Cafeteira Espresso",gpSub:"Montar · Cabear · Ligar",
   sIco:"☕",sTtl:"Cafeteira Pronta!",
   sMsg:"Cafeteira montada! Água a 94°C forçada a 9 bar pelo café — extração perfeita em 25-30 segundos.",
   sFact:"Espresso patenteado em Turim em 1884 por Angelo Moriondo. Levou 30 anos para se popularizar na Itália!",
   curios:[
-    {i:"💧",t:"9 bar = 9 atm = pressão equivalente a 90 metros de coluna d'água. Isso empurra a água pelo café em 25s."},
+    {i:"💧",t:"9 bar = 9 atm = pressão equivalente a 90 metros de coluna d'água. Isso empurha a água pelo café em 25s."},
     {i:"🌡️",t:"92-96°C é a faixa ideal. Acima extrai amargos, abaixo fica ácido. 4°C de diferença muda completamente o sabor."},
     {i:"⚙️",t:"Bomba ULKA EP5 move pistão 60×/segundo — sincronizada com a frequência da rede elétrica (60Hz no Brasil)."},
     {i:"☕",t:"Filtro de papel foi inventado em 1908 por Melitta Bentz — furou o fundo de uma panela e usou papel de caderno."},
@@ -661,6 +629,7 @@ coffee:{
 },
 fridge:{
   name:"Geladeira Frost-Free",icon:"🧊",color:"#0891B2",diff:"Avançado",
+  desc:"A geladeira não cria frio — ela bombeia calor para fora. O ciclo termodinâmico com R-134a passa por compressor, condensador, válvula de expansão e evaporador em loop contínuo.",
   guideTitle:"Geladeira FF",gpSub:"Montar · Cabear · Ligar",
   sIco:"🧊",sTtl:"Geladeira Montada!",
   sMsg:"Ciclo completo! Compressor → Condensador → Válvula de expansão → Evaporador. A geladeira remove calor, não cria frio!",
@@ -699,6 +668,7 @@ fridge:{
 },
 stove:{
   name:"Fogão Vitrocerâmico",icon:"🍳",color:"#9A3412",diff:"Médio",
+  desc:"O fogão vitrocerâmico usa resistores de nichrome sob vidro CERAN que não racha com choques térmicos. A potência é controlada por PWM — liga e desliga rapidamente para regular o calor.",
   guideTitle:"Fogão Elétrico",gpSub:"Montar · Cabear · Ligar",
   sIco:"🍳",sTtl:"Fogão Montado!",
   sMsg:"Fogão vitrocerâmico pronto! O vidro CERAN transmite calor dos resistores diretamente à panela sem se danificar.",
@@ -737,6 +707,7 @@ stove:{
 },
 micro:{
   name:"Micro-ondas",icon:"📦",color:"#6D28D9",diff:"Avançado",
+  desc:"O magnetron gera micro-ondas a 2,45GHz que fazem as moléculas de água vibrarem por ressonância. Uma gaiola de Faraday na porta garante que as ondas não saiam do forno.",
   guideTitle:"Forno Micro-ondas",gpSub:"Montar · Cabear · Ligar",
   sIco:"📦",sTtl:"Micro-ondas Pronto!",
   sMsg:"Montado! O magnetron gera ondas a 2,45GHz que fazem moléculas de H₂O vibrarem 2,45 bilhões de vezes/segundo gerando calor por fricção.",
@@ -775,6 +746,7 @@ micro:{
 },
 shower:{
   name:"Chuveiro Elétrico",icon:"🚿",color:"#0EA5E9",diff:"Médio",
+  desc:"Invenção brasileira (Lorenzetti, 1936), o chuveiro elétrico usa uma resistência blindada de nichrome e um pressostat que só fecha o circuito quando há fluxo de água.",
   guideTitle:"Chuveiro Elétrico",gpSub:"Montar · Cabear · Ligar",
   sIco:"🚿",sTtl:"Chuveiro Montado!",
   sMsg:"Chuveiro pronto! A resistência aquece a água em movimento — menos vazão = mais tempo de contato = água mais quente.",
@@ -813,6 +785,7 @@ shower:{
 },
 radio:{
   name:"Rádio AM/FM",icon:"📻",color:"#D97706",diff:"Avançado",
+  desc:"A antena capta micro-volts de ondas eletromagnéticas, o circuito LC ressoa na frequência da estação escolhida e o amplificador multiplica esse sinal para mover o cone do alto-falante.",
   guideTitle:"Rádio AM/FM",gpSub:"Montar · Cabear · Ligar",
   sIco:"📻",sTtl:"Rádio Montado!",
   sMsg:"Rádio pronto! A antena capta ondas EM, o circuito LC seleciona a estação e o amplificador faz o alto-falante vibrar.",
@@ -878,18 +851,12 @@ function plugHtml(name,ico){
   </div>`;
 }
 
-/* ══ WIRE STAGE RENDERER ══════════════════════════════
-   Click-to-connect: click terminal A (glows amber),
-   then click terminal B — wire is drawn if pair matches.
-   Sequence must be followed: wire[0] first, then wire[1], etc.
-═══════════════════════════════════════════════════════ */
+/* ══ WIRE STAGE RENDERER ══════════════════════════════ */
 function buildWireStage(){
   const p=proj;
-  // Build node elements
   const nodesHtml=p.wireNodes.map(n=>{
     return`<div class="tnode" id="${n.id}" data-lbl="${n.lbl}" style="--tc:${n.c};top:${n.top};left:${n.left}" onclick="tnClick(this)"></div>`;
   }).join('');
-  // Group labels inside the board
   const groupsHtml=p.wireGroups.map(g=>{
     let s='position:absolute;';
     if(g.top)s+=`top:${g.top};`;
@@ -898,7 +865,6 @@ function buildWireStage(){
     if(g.right)s+=`right:${g.right};`;
     return`<div class="t-lbl" style="${s}">${g.lbl}</div>`;
   }).join('');
-  // Wire list rows
   const rowsHtml=p.wires.map((w,i)=>{
     const cls=i===0?'active':'';
     return`<div class="wrow ${cls}" id="wr-${w.id}" style="--wc:${w.c}">
@@ -933,6 +899,8 @@ let mode='assemble';
 /* ══ NAVIGATION ═══════════════════════════════════════ */
 function leaveSplash(){document.getElementById('splash').classList.add('out')}
 function showScreen(id){
+  // FIX: always hide success overlay when navigating
+  document.getElementById('suc-ov').classList.remove('show');
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   ['home','asm','about'].forEach(n=>{
@@ -961,6 +929,177 @@ function buildGrid(){
   });
 }
 
+/* ══ ABOUT SHOWCASE ═══════════════════════════════════ */
+function buildShowcase(){
+  const container=document.getElementById('projShowcase');
+  if(!container)return;
+  container.innerHTML='';
+  Object.entries(P).forEach(([key,p])=>{
+    const card=document.createElement('div');
+    card.className='pshow-card';
+
+    // Build mini device visual
+    const deviceVisual=buildMiniDevice(key,p);
+
+    card.innerHTML=`
+      <div class="pshow-head">
+        <div class="pshow-icon" style="background:${p.color}22;font-size:1.8rem">${p.icon}</div>
+        <div class="pshow-meta" style="flex:1">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <span class="pshow-diff" style="background:${p.color}">${p.diff}</span>
+        </div>
+      </div>
+      <div class="pshow-body">
+        ${deviceVisual}
+        <p style="margin-bottom:10px;margin-top:2px"><strong style="color:var(--ink);font-size:.78rem">Peças para montar:</strong></p>
+        <div class="parts-row">
+          ${p.parts.map(pt=>`
+            <div class="part-chip" style="border-color:${pt.c}22;background:${pt.c}0d">
+              <span class="pc-ico">${pt.ico}</span>
+              <div>
+                <span style="color:${pt.c};font-weight:700">${pt.name}</span>
+                <span class="pc-tag" style="color:${pt.c}aa">${pt.tag}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+    card.querySelector('.pshow-head').style.cursor='pointer';
+    card.querySelector('.pshow-head').onclick=()=>loadProj(key);
+    container.appendChild(card);
+  });
+}
+
+function buildMiniDevice(key,p){
+  // Build a small emoji-based device illustration using SVG-like layout
+  const devices={
+    remote:`<div class="device-visual">
+      <div style="text-align:center">
+        <div style="width:60px;background:#17172b;border-radius:16px 16px 22px 22px;padding:8px 7px;border:2px solid #2a2a44;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:3px">
+          <div style="width:100%;height:16px;background:#0d1525;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.45rem;color:#3B82C4;font-family:'Space Mono'">LCD</div>
+          <div style="width:100%;height:10px;background:#252540;border-radius:3px;font-size:.35rem;color:#E9A23B;font-family:'Space Mono';display:flex;align-items:center;justify-content:center">AA</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:100%">
+            ${[...Array(9)].map(()=>`<div style="height:6px;background:#2a2a44;border-radius:2px"></div>`).join('')}
+          </div>
+          <div style="width:14px;height:14px;background:#3a1010;border-radius:50%;border:2px solid #E63946;margin-top:2px"></div>
+        </div>
+        <div class="dv-label">Controle IR</div>
+      </div>
+    </div>`,
+    tv:`<div class="device-visual">
+      <div style="text-align:center">
+        <div style="width:130px;background:#1a1a2e;border-radius:8px 8px 3px 3px;padding:6px;border:2px solid #2a2a44;margin:0 auto">
+          <div style="width:100%;height:52px;background:#0a1020;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.4rem">📺</div>
+          <div style="display:flex;gap:4px;margin-top:4px">
+            <div style="flex:1;height:14px;background:#1d1d30;border-radius:3px;font-size:.35rem;color:#7C3AED;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">SPK</div>
+            <div style="flex:1.2;height:14px;background:#1d1d30;border-radius:3px;font-size:.35rem;color:#059669;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">SoC</div>
+          </div>
+          <div style="width:100%;height:10px;background:#E63946;border-radius:3px;margin-top:4px;opacity:.7;font-size:.3rem;color:white;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">PSU 30W</div>
+        </div>
+        <div class="dv-label">TV LED 32"</div>
+      </div>
+    </div>`,
+    coffee:`<div class="device-visual">
+      <div style="text-align:center">
+        <div style="width:76px;background:#231a10;border-radius:10px 10px 4px 4px;padding:7px;border:2px solid #3d2c18;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:3px">
+          <div style="width:46px;height:22px;background:#1a1000;border-radius:5px;border:1.5px solid #3B82C4;font-size:.35rem;color:#3B82C4;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">H₂O 1.2L</div>
+          <div style="width:100%;height:14px;background:#E63946;border-radius:3px;opacity:.7;font-size:.3rem;color:white;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">BOILER 1200W</div>
+          <div style="width:32px;height:18px;background:#E9A23B;border-radius:5px 5px 8px 8px;font-size:.35rem;color:#1C1C2E;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">filtro</div>
+          <div style="width:100%;height:12px;background:#2A9D8F;border-radius:3px;font-size:.3rem;color:white;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">BOMBA 9bar</div>
+        </div>
+        <div class="dv-label">Cafeteira</div>
+      </div>
+    </div>`,
+    fridge:`<div class="device-visual">
+      <div style="text-align:center">
+        <div style="width:76px;background:#dce3ea;border-radius:10px;border:2px solid #b8c5d0;margin:0 auto;overflow:hidden">
+          <div style="background:#cfd8e0;padding:5px 6px;border-bottom:2px solid #b0bcc8;display:flex;flex-direction:column;gap:2px">
+            <div style="font-size:.3rem;color:#5a8fa0;font-family:'Space Mono'">COMPARTIMENTO</div>
+            <div style="width:100%;height:12px;background:#b8c5d0;border-radius:3px;font-size:.3rem;color:#1D4ED8;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">ventilador</div>
+            <div style="width:100%;height:14px;background:#b8c5d0;border-radius:3px;font-size:.3rem;color:#7C3AED;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">prateleiras</div>
+          </div>
+          <div style="padding:5px 6px;display:flex;flex-direction:column;gap:2px">
+            <div style="width:100%;height:14px;background:#b8c5d0;border-radius:3px;font-size:.3rem;color:#E63946;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">compressor</div>
+            <div style="width:100%;height:10px;background:#b8c5d0;border-radius:3px;font-size:.3rem;color:#2A9D8F;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">NTC sensor</div>
+          </div>
+        </div>
+        <div class="dv-label">Geladeira FF</div>
+      </div>
+    </div>`,
+    stove:`<div class="device-visual">
+      <div style="text-align:center">
+        <div style="width:86px;background:#f0ece8;border-radius:10px;border:2px solid #d0c8c0;margin:0 auto;overflow:hidden">
+          <div style="background:#2a2520;padding:7px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;border-bottom:2px solid #1a1510">
+            <div style="font-size:.3rem;color:rgba(255,255,255,.4);font-family:'Space Mono'">VITROCERÂMICO</div>
+            <div style="display:flex;gap:3px;width:100%">
+              <div style="flex:1.4;height:22px;background:#1a1510;border-radius:4px;font-size:.3rem;color:#E9A23B;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">CERAN</div>
+              <div style="flex:1;height:22px;background:#1a1510;border-radius:50%;border:2px solid #E63946;font-size:.3rem;color:#E63946;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">🌀</div>
+            </div>
+          </div>
+          <div style="background:#e8e0d8;padding:5px 7px;display:flex;gap:3px">
+            <div style="flex:1.4;height:14px;background:#d0c8c0;border-radius:3px;font-size:.3rem;color:#B45309;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">PWM knob</div>
+            <div style="flex:1;height:14px;background:#d0c8c0;border-radius:3px;font-size:.3rem;color:#475569;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">inox</div>
+          </div>
+        </div>
+        <div class="dv-label">Fogão Vitro.</div>
+      </div>
+    </div>`,
+    micro:`<div class="device-visual">
+      <div style="text-align:center">
+        <div style="width:100px;background:#2a2a3a;border-radius:9px;border:2px solid #3a3a50;margin:0 auto;display:flex;overflow:hidden">
+          <div style="background:#0d1520;flex:1.4;padding:6px;display:flex;flex-direction:column;align-items:center;gap:3px;border-right:2px solid #3a3a50">
+            <div style="font-size:.3rem;color:rgba(255,255,255,.3);font-family:'Space Mono'">CÂMARA</div>
+            <div style="width:100%;height:18px;background:#1a2535;border-radius:4px;font-size:.3rem;color:#6D28D9;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">📡 2.45GHz</div>
+            <div style="width:100%;height:14px;background:#1a2535;border-radius:50%;font-size:.3rem;color:#059669;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">🔄 3rpm</div>
+          </div>
+          <div style="background:#222232;flex:1;padding:5px;display:flex;flex-direction:column;gap:2px">
+            <div style="font-size:.3rem;color:rgba(255,255,255,.3);font-family:'Space Mono'">CTRL</div>
+            <div style="width:100%;height:16px;background:#2a2a3a;border-radius:3px;font-size:.28rem;color:#0891B2;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">MCU</div>
+            <div style="width:100%;height:14px;background:#2a2a3a;border-radius:3px;font-size:.28rem;color:#E63946;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">🚪×3</div>
+          </div>
+        </div>
+        <div class="dv-label">Micro-ondas</div>
+      </div>
+    </div>`,
+    shower:`<div class="device-visual">
+      <div style="text-align:center">
+        <div style="width:76px;background:#e8f4f8;border-radius:10px;border:2px solid #b0ccd8;margin:0 auto;overflow:hidden">
+          <div style="background:#c8e0ec;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;border-bottom:2px solid #a0bcc8">
+            <div style="font-size:.3rem;color:#5a8fa0;font-family:'Space Mono'">AQUECIMENTO</div>
+            <div style="width:100%;height:16px;background:#E63946;border-radius:3px;opacity:.7;font-size:.3rem;color:white;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">🌀 5500W</div>
+            <div style="width:100%;height:14px;background:#0EA5E9;border-radius:3px;opacity:.8;font-size:.3rem;color:white;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">pressostat</div>
+          </div>
+          <div style="padding:5px 6px;display:flex;flex-direction:column;gap:2px">
+            <div style="width:100%;height:12px;background:#b0ccd8;border-radius:3px;font-size:.3rem;color:#E9A23B;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">verão/inv.</div>
+            <div style="width:100%;height:12px;background:#b0ccd8;border-radius:50px;font-size:.3rem;color:#7C3AED;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">🚿 crivo</div>
+          </div>
+        </div>
+        <div class="dv-label">Chuveiro Elétrico</div>
+      </div>
+    </div>`,
+    radio:`<div class="device-visual">
+      <div style="text-align:center">
+        <div style="width:94px;background:#f5e6c8;border-radius:10px;border:2px solid #d4b870;margin:0 auto;overflow:hidden">
+          <div style="background:#e8d8b0;padding:6px;display:flex;flex-direction:column;gap:2px;border-bottom:2px solid #c8b870">
+            <div style="font-size:.3rem;color:#8a7a50;font-family:'Space Mono'">RECEPÇÃO</div>
+            <div style="display:flex;gap:3px">
+              <div style="flex:1;height:18px;background:#d4b870;border-radius:3px;font-size:.3rem;color:#92400e;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">📡 ant.</div>
+              <div style="flex:1.3;height:18px;background:#d4b870;border-radius:3px;font-size:.3rem;color:#7C3AED;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">LC tuner</div>
+            </div>
+          </div>
+          <div style="padding:5px 6px;display:flex;flex-direction:column;gap:2px">
+            <div style="width:100%;height:13px;background:#d4b870;border-radius:3px;font-size:.3rem;color:#0891B2;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">LCD + MCU</div>
+            <div style="width:100%;height:13px;background:#d4b870;border-radius:50px;font-size:.3rem;color:#059669;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'">🔊 8Ω spk</div>
+          </div>
+        </div>
+        <div class="dv-label">Rádio AM/FM</div>
+      </div>
+    </div>`,
+  };
+  return devices[key]||'';
+}
+
 /* ══ LOAD PROJECT ═════════════════════════════════════ */
 function loadProj(key){
   pkey=key;proj=P[key];
@@ -985,7 +1124,6 @@ function setMode(m){
   } else if(m==='wire'){
     if(doneWires.size<proj.wires.length){document.getElementById('tab-p').classList.add('locked')}
   }
-  // update lock icons
   document.getElementById('lk-w').textContent=doneSlots.size>=proj.parts.length?'':'🔒';
   document.getElementById('lk-p').textContent=doneWires.size>=proj.wires.length?'':'🔒';
   const hint=document.getElementById('stHint');
@@ -1088,45 +1226,30 @@ function fillSlot(sl,p,anim){
   </div><div class="slot-label" style="color:${p.c}">${lbl}</div>`;
 }
 
-/* ══ CLICK-TO-CONNECT WIRING ═══════════════════════════
-   tnClick handles all terminal clicks.
-   Phase 1: no selection — select this node (amber glow)
-   Phase 2: selection exists — check if this forms a valid
-   pair for the NEXT pending wire in sequence.
-   Valid   → draw wire, mark done, advance to next
-   Invalid → flash red, clear selection, show hint
-═══════════════════════════════════════════════════════ */
+/* ══ CLICK-TO-CONNECT WIRING ══════════════════════════ */
 function tnClick(node){
   if(node.classList.contains('wired'))return;
   if(!wireSrc){
-    // Phase 1 — select
     wireSrc=node;
     node.classList.add('sel');
     document.getElementById('wsDsc').textContent=`"${node.dataset.lbl}" selecionado — clique no terminal de destino`;
     sConn();
   } else {
-    if(wireSrc===node){
-      // deselect self
-      wireSrc.classList.remove('sel');wireSrc=null;return;
-    }
-    // Phase 2 — try to connect
+    if(wireSrc===node){wireSrc.classList.remove('sel');wireSrc=null;return}
     const nextW=proj.wires.find(w=>!doneWires.has(w.id));
     if(!nextW){wireSrc.classList.remove('sel');wireSrc=null;return}
     const ok=(nextW.from===wireSrc.id&&nextW.to===node.id)||
              (nextW.from===node.id&&nextW.to===wireSrc.id);
     if(ok){
-      // Success — draw wire
       doneWires.add(nextW.id);
       wireSrc.classList.remove('sel');wireSrc.classList.add('wired');
       node.classList.add('wired');
       drawWireOnBoard(wireSrc,node,nextW.c,nextW.lbl);
       wireSrc=null;sConn();
-      // Update row
       const row=document.getElementById('wr-'+nextW.id);
       const chk=document.getElementById('wck-'+nextW.id);
       if(row){row.classList.remove('active');row.classList.add('done')}
       if(chk)chk.textContent='✅';
-      // Activate next row
       const nxtW=proj.wires.find(w=>!doneWires.has(w.id));
       if(nxtW){const nr=document.getElementById('wr-'+nxtW.id);if(nr)nr.classList.add('active')}
       showTip(node,`✅ Fio "${nextW.lbl}" conectado!`,false);
@@ -1138,11 +1261,9 @@ function tnClick(node){
         document.getElementById('lk-p').textContent='';
       }
     } else {
-      // Wrong — flash red, reset
       const old=wireSrc;
       old.classList.remove('sel');
-      node.classList.add('bad');
-      old.classList.add('bad');
+      node.classList.add('bad');old.classList.add('bad');
       setTimeout(()=>{node.classList.remove('bad');old.classList.remove('bad')},420);
       wireSrc=null;
       const exp=proj.wires.find(w=>!doneWires.has(w.id));
@@ -1152,7 +1273,6 @@ function tnClick(node){
   }
 }
 
-/* draw wire on the small in-board canvas */
 function drawWireOnBoard(a,b,color,lbl){
   const board=document.getElementById('wireboard');
   const cv=document.getElementById('wbc');
@@ -1167,7 +1287,6 @@ function drawWireOnBoard(a,b,color,lbl){
   ctx.beginPath();ctx.moveTo(x1,y1);
   ctx.bezierCurveTo(mx,y1+20,mx,y2+20,x2,y2);
   ctx.stroke();
-  // label badge
   const bx=mx,by=(y1+y2)/2+20;
   ctx.font='bold 8px Inter,sans-serif';
   const tw=ctx.measureText(lbl).width;
@@ -1187,7 +1306,7 @@ function restoreWireDrawings(){
 }
 function updateWireRows(){
   const done=[...doneWires];
-  proj.wires.forEach((w,i)=>{
+  proj.wires.forEach((w)=>{
     const row=document.getElementById('wr-'+w.id);
     const chk=document.getElementById('wck-'+w.id);
     if(!row)return;
@@ -1330,6 +1449,8 @@ function restartProj(){
 
 /* ══ INIT ═════════════════════════════════════════════ */
 buildGrid();
+buildShowcase();
+
 // Click background of stage to cancel wire selection
 document.getElementById('stage').addEventListener('click',e=>{
   if(mode==='wire'&&wireSrc&&!e.target.classList.contains('tnode')){
