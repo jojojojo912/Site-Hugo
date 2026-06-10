@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montando & Aprendendo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────── */
+:root{
+  --bg:#F5F1EB;--bg2:#FFFFFF;--bg3:#EDE8DF;
+  --ink:#1C1C2E;--ink2:#4A4A6A;--ink3:#9090B0;
+  --bdr:rgba(69,123,157,.18);--bdr2:rgba(69,123,157,.09);
+  --grid:rgba(69,123,157,.09);
+  --blue:#3B82C4;--green:#2A9D8F;--red:#E63946;
+  --amber:#E9A23B;--purple:#7C3AED;
+  --sh:0 4px 20px rgba(28,28,46,.09);
+  --sh-lg:0 12px 40px rgba(28,28,46,.15);
+  --r:12px;--rs:7px;--tr:.2s ease;
+}
+[data-theme="dark"]{
+  --bg:#111827;--bg2:#1F2937;--bg3:#0D1320;
+  --ink:#F1F5F9;--ink2:#94A3B8;--ink3:#4B5563;
+  --bdr:rgba(148,163,184,.14);--bdr2:rgba(148,163,184,.07);
+  --grid:rgba(148,163,184,.05);
+  --sh:0 4px 20px rgba(0,0,0,.35);--sh-lg:0 12px 40px rgba(0,0,0,.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;transition:background var(--tr),color var(--tr);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:36px 36px}
+button{font-family:inherit;cursor:pointer}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:4px}
+
+/* ── SPLASH ─────────────────────────────────── */
+#splash{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s,visibility .5s}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+.sp-eye{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:4px;color:var(--amber);text-transform:uppercase;margin-bottom:16px}
+.sp-logo{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.05;color:#F1F5F9;letter-spacing:-2px;margin-bottom:8px}
+.sp-logo em{font-style:normal;color:var(--amber)}
+.sp-sub{font-size:.95rem;color:rgba(241,245,249,.4);max-width:460px;line-height:1.65;margin-bottom:40px}
+.sp-stats{display:flex;gap:36px;margin-bottom:40px;flex-wrap:wrap;justify-content:center}
+.sp-stat .n{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:2.2rem;color:var(--amber);line-height:1}
+.sp-stat .l{font-size:.65rem;color:rgba(241,245,249,.3);margin-top:3px;text-transform:uppercase;letter-spacing:1.5px}
+.btn-cta{background:var(--amber);color:#1C1C2E;border:none;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1rem;padding:15px 46px;border-radius:50px;letter-spacing:.5px;box-shadow:0 8px 28px rgba(233,162,59,.45);transition:transform .15s,box-shadow .15s}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(233,162,59,.55)}
+.btn-cta:active{transform:translateY(1px)}
+
+/* ── NAV ─────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:200;background:rgba(245,241,235,.94);backdrop-filter:blur(14px);border-bottom:1.5px solid var(--bdr);padding:0 24px;display:flex;align-items:center;height:56px;transition:background var(--tr)}
+[data-theme="dark"] nav{background:rgba(17,24,39,.94)}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-1px;color:var(--ink);text-decoration:none;margin-right:24px;white-space:nowrap}
+.nav-logo em{font-style:normal;color:var(--amber)}
+.nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{background:none;border:none;padding:7px 13px;border-radius:8px;font-size:.8rem;font-weight:600;color:var(--ink2);white-space:nowrap;transition:all .15s;display:flex;align-items:center;gap:5px}
+.nav-link:hover{background:var(--bdr2);color:var(--ink)}
+.nav-link.active{background:var(--blue);color:white}
+.nav-sep{width:1px;height:22px;background:var(--bdr);margin:0 8px;flex-shrink:0}
+.nav-actions{display:flex;align-items:center;gap:7px;margin-left:6px}
+.nav-btn{background:var(--bg3);border:1.5px solid var(--bdr);color:var(--ink2);padding:5px 12px;border-radius:8px;font-size:.78rem;font-weight:600;transition:all .15s;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.nav-btn:hover{border-color:var(--blue);color:var(--blue)}
+.nav-btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog-wrap{display:flex;align-items:center;gap:7px}
+.prog-out{width:80px;height:6px;background:var(--bdr);border-radius:10px;overflow:hidden}
+.prog-in{height:100%;background:var(--green);border-radius:10px;transition:width .5s ease;width:0%}
+#npTxt{font-size:.72rem;font-weight:700;color:var(--ink2);font-family:'Space Mono',monospace}
+
+/* ── SCREENS ─────────────────────────────────── */
+.screen{display:none;min-height:calc(100vh - 56px)}
+.screen.active{display:block}
+
+/* ── HOME ────────────────────────────────────── */
+#home{padding:36px 28px}
+.home-hero{text-align:center;max-width:560px;margin:0 auto 44px}
+.home-hero h1{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-1.5px;margin-bottom:10px;line-height:1.1}
+.home-hero h1 em{font-style:normal;color:var(--amber)}
+.home-hero p{color:var(--ink2);font-size:.9rem;line-height:1.65}
+.sec-lbl{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--ink3);margin-bottom:16px;max-width:1100px;margin-left:auto;margin-right:auto}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.pc{background:var(--bg2);border-radius:16px;border:1.5px solid var(--bdr);padding:22px 20px;cursor:pointer;position:relative;overflow:hidden;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.pc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--c,var(--blue))}
+.pc:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
+.pc .pe{font-size:2.8rem;display:block;margin-bottom:12px}
+.pc h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;margin-bottom:5px}
+.pc p{font-size:.77rem;color:var(--ink2);line-height:1.5;margin-bottom:12px}
+.pc-meta{display:flex;align-items:center;justify-content:space-between}
+.pc-diff{font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--c,var(--blue));color:white;letter-spacing:.3px}
+.pc-parts{font-size:.68rem;color:var(--ink3);font-family:'Space Mono',monospace}
+.pc-badge{position:absolute;top:12px;right:12px;background:var(--green);color:white;border-radius:20px;font-size:.58rem;font-weight:800;padding:2px 8px;letter-spacing:.5px}
+
+/* ── ABOUT ────────────────────────────────────── */
+#about{padding:48px 32px;max-width:780px;margin:0 auto}
+.ab-hero{margin-bottom:40px}
+.ab-hero .eye{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.ab-hero h1{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3rem);letter-spacing:-2px;line-height:1.05;margin-bottom:16px}
+.ab-hero h1 em{font-style:normal;color:var(--amber)}
+.ab-lead{font-size:1.05rem;color:var(--ink2);line-height:1.8;border-left:4px solid var(--amber);padding-left:18px;margin-bottom:24px}
+.ab-hero p,.ab-sec p{color:var(--ink2);font-size:.9rem;line-height:1.75;margin-bottom:14px}
+.ab-sec{margin-bottom:40px}
+.ab-sec h2{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.3rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.ab-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px;margin-bottom:20px}
+.acard{background:var(--bg2);border:1.5px solid var(--bdr);border-radius:13px;padding:18px 16px}
+.acard .ai{font-size:2rem;margin-bottom:9px;display:block}
+.acard h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.86rem;margin-bottom:4px}
+.acard p{font-size:.74rem;color:var(--ink2);line-height:1.5}
+.mechs{display:flex;flex-direction:column;gap:12px}
+.mech{background:var(--bg2);border:1.5px solid var(--bdr);border-radius:13px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.mech .mi{font-size:1.8rem;flex-shrink:0;margin-top:2px}
+.mech h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:3px}
+.mech p{font-size:.76rem;color:var(--ink2);line-height:1.5}
+.ab-cta{background:var(--ink);border-radius:16px;padding:28px;text-align:center;margin-top:32px}
+.ab-cta p{color:rgba(241,245,249,.6);font-size:.88rem;margin-bottom:16px}
+.ab-cta h3{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.4rem;color:#F1F5F9;margin-bottom:8px}
+
+/* ── ASSEMBLY LAYOUT ─────────────────────────── */
+#asm{display:none}
+#asm.active{display:grid;grid-template-columns:1fr 340px;min-height:calc(100vh - 56px)}
+.workspace{padding:24px 24px 0;display:flex;flex-direction:column;gap:16px;border-right:1.5px solid var(--bdr)}
+.ws-hdr{display:flex;align-items:center;gap:12px}
+.ws-num{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:2.8rem;color:var(--blue);opacity:.15;line-height:1;flex-shrink:0;transition:opacity .3s}
+.ws-num.lit{opacity:.55}
+.ws-ttl{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem}
+.ws-dsc{font-size:.8rem;color:var(--ink2);margin-top:3px;line-height:1.5}
+
+/* mode tabs */
+.mtabs{display:flex;gap:5px}
+.mtab{background:var(--bg3);border:1.5px solid var(--bdr);color:var(--ink2);padding:7px 14px;border-radius:8px;font-size:.78rem;font-weight:600;transition:all .15s;display:flex;align-items:center;gap:5px}
+.mtab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.mtab.locked{opacity:.35;cursor:not-allowed;pointer-events:none}
+.lock-ico{font-size:.7rem;opacity:.7}
+
+/* stage */
+.stage{flex:1;position:relative;background:var(--bg2);border:2px dashed var(--bdr);border-radius:var(--r);overflow:hidden;min-height:320px;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(var(--grid) 1.5px,transparent 1.5px);background-size:18px 18px}
+.stage-content{position:relative;z-index:2}
+.stage-hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(28,28,46,.82);color:white;padding:7px 18px;border-radius:30px;font-size:.72rem;font-weight:600;z-index:30;pointer-events:none;backdrop-filter:blur(8px);white-space:nowrap;display:none}
+#wc{position:absolute;inset:0;z-index:8;pointer-events:none}
+
+/* parts tray */
+.ptray{background:var(--ink);border-radius:16px 16px 0 0;padding:13px 18px 15px;flex-shrink:0}
+.tray-lbl{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:rgba(241,245,249,.28);margin-bottom:9px}
+.tray-parts{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-start}
+.part{background:var(--bg);border-radius:var(--rs);padding:8px 11px;cursor:grab;display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--c,var(--blue));box-shadow:0 4px 0 var(--ck,#1a4f7a),0 2px 8px rgba(0,0,0,.18);transition:transform .1s,box-shadow .1s,opacity .2s;min-width:74px;text-align:center;user-select:none}
+.part:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--ck,#1a4f7a),0 4px 14px rgba(0,0,0,.22)}
+.part:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ck,#1a4f7a);cursor:grabbing}
+.part.dragging{opacity:.28;transform:scale(.92)}
+.part.used{opacity:.22;pointer-events:none;filter:grayscale(.7)}
+.p-ico{font-size:1.6rem;line-height:1}
+.p-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.68rem;color:var(--ink)}
+.p-tag{font-family:'Space Mono',monospace;font-size:.56rem;color:var(--c,var(--blue))}
+
+/* slots */
+.slot-zone{border:2px dashed rgba(69,123,157,.32);border-radius:var(--rs);background:rgba(245,241,235,.8);display:flex;align-items:center;justify-content:center;transition:all .18s;position:relative;font-size:.7rem;font-weight:600;color:rgba(69,123,157,.5);font-family:'Space Grotesk',sans-serif;text-align:center;letter-spacing:.3px;cursor:default}
+[data-theme="dark"] .slot-zone{background:rgba(31,41,55,.8)}
+.slot-zone.over{border-color:var(--green);background:rgba(42,157,143,.1);transform:scale(1.03)}
+.slot-zone.filled{border-style:solid;border-color:rgba(42,157,143,.4);background:rgba(42,157,143,.07)}
+.slot-zone.wrong{border-color:var(--red);background:rgba(230,57,70,.08);animation:shk .3s}
+.slot-label{position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);font-size:.57rem;color:var(--blue);font-family:'Space Mono',monospace;white-space:nowrap}
+
+/* ─────────────────────────────────────────────
+   WIRE MECHANIC V4 — "Click-to-Connect"
+   
+   Two-phase click system:
+   1. Click a terminal node → it enters SELECTED state (amber glow ring)
+   2. Click the matching destination node → wire draws permanently on canvas
+   
+   Visual language:
+   - Terminal nodes: colored filled circles with label badge on hover
+   - SELECTED: amber ring pulse animation, cursor changes
+   - WIRED: green fill, checkmark, pointer-events off
+   - WRONG click: red flash + shake, resets selection
+   - Canvas draws permanent bezier between connected pairs
+   - Wire label badge drawn at arc midpoint
+   - Instruction list on right tracks progress with color-coded rows
+───────────────────────────────────────────── */
+
+/* wire panel wrapper */
+.wire-wrap{display:flex;gap:20px;align-items:flex-start;padding:16px;flex-wrap:wrap;justify-content:center;width:100%}
+.wire-diagram{position:relative;flex-shrink:0}
+.wire-diagram-title{font-size:.68rem;color:var(--ink2);font-family:'Space Mono',monospace;margin-bottom:10px;text-align:center;letter-spacing:.5px}
+.wire-board{position:relative;border-radius:10px;border:2px solid var(--bdr);background:var(--bg3)}
+
+/* terminal nodes */
+.tnode{
+  position:absolute;
+  width:28px;height:28px;border-radius:50%;
+  border:3px solid var(--tc,#888);
+  background:var(--bg2);
+  cursor:pointer;z-index:20;
+  transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.tnode:hover:not(.wired){
+  transform:scale(1.3);
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+  z-index:25;
+}
+/* tooltip on hover */
+.tnode::after{
+  content:attr(data-lbl);
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  font-size:.55rem;font-family:'Space Mono',monospace;
+  background:var(--bg2);border:1px solid var(--bdr);color:var(--ink);
+  padding:3px 7px;border-radius:5px;white-space:nowrap;
+  pointer-events:none;opacity:0;transition:opacity .12s;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.tnode:hover:not(.wired)::after{opacity:1}
+
+/* SELECTED state — amber pulse ring */
+.tnode.sel{
+  background:var(--amber) !important;
+  border-color:white !important;
+  transform:scale(1.25) !important;
+  animation:tpulse .65s infinite !important;
+  cursor:crosshair !important;
+  z-index:26 !important;
+}
+/* WIRED state — green, disabled */
+.tnode.wired{
+  background:var(--green) !important;
+  border-color:var(--green) !important;
+  cursor:default !important;
+  pointer-events:none;
+  transform:scale(1) !important;
+  animation:none !important;
+}
+/* WRONG flash */
+.tnode.bad{
+  background:var(--red) !important;
+  border-color:var(--red) !important;
+  animation:badflash .4s ease !important;
+}
+/* section labels inside board */
+.t-lbl{position:absolute;font-size:.55rem;font-family:'Space Mono',monospace;color:var(--ink3);letter-spacing:.5px;pointer-events:none}
+
+/* wire instruction list */
+.wire-list{display:flex;flex-direction:column;gap:7px;min-width:175px}
+.wire-list-title{font-size:.62rem;font-family:'Space Grotesk',sans-serif;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.wrow{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 11px;border-radius:8px;
+  background:var(--bg2);border:1.5px solid var(--bdr);
+  font-size:.73rem;transition:all .22s;
+  --wc:#888;
+}
+.wrow.active{border-color:var(--amber);background:rgba(233,162,59,.06);animation:rowpulse 1.1s infinite}
+.wrow.done{border-color:rgba(42,157,143,.4);background:rgba(42,157,143,.07)}
+.wrow .wdot{width:12px;height:12px;border-radius:50%;background:var(--wc);flex-shrink:0;transition:background .2s}
+.wrow.active .wdot{background:var(--amber)}
+.wrow.done .wdot{background:var(--green)}
+.wrow .wline{height:3px;width:22px;border-radius:2px;background:var(--wc);flex-shrink:0;transition:background .2s}
+.wrow.active .wline{background:var(--amber)}
+.wrow.done .wline{background:var(--green)}
+.wrow .wtxt{font-weight:600;color:var(--ink);flex:1;font-size:.72rem}
+.wrow .wchk{font-size:.85rem;transition:all .2s}
+
+/* done button */
+.wdone-btn{position:absolute;bottom:12px;right:14px;z-index:30;background:var(--green);color:white;border:none;padding:9px 22px;border-radius:30px;font-weight:700;font-size:.8rem;box-shadow:0 4px 14px rgba(42,157,143,.4);transition:all .15s;display:none}
+.wdone-btn.show{display:block}
+.wdone-btn:hover{transform:translateY(-1px)}
+
+/* plug zone */
+.plug-zone{border:2.5px dashed var(--bdr);border-radius:10px;background:var(--bg3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;transition:all .2s;font-size:.66rem;font-weight:700;color:var(--ink3);font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.plug-zone:hover:not(.plugged){border-color:var(--amber);background:rgba(233,162,59,.06);transform:scale(1.05)}
+.plug-zone.plugged{border-color:var(--green);background:rgba(42,157,143,.09);cursor:default;transform:none}
+.pz-ico{font-size:1.5rem}
+
+/* ── GUIDE PANEL ─────────────────────────────── */
+.guide-panel{background:var(--bg2);display:flex;flex-direction:column;overflow:hidden;transition:background var(--tr)}
+.gp-head{padding:18px 18px 12px;border-bottom:1.5px solid var(--bdr)}
+.gp-head h2{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.98rem}
+.gp-head p{font-size:.73rem;color:var(--ink2);margin-top:3px}
+.gp-steps{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:9px}
+.gp-step{border-radius:var(--rs);padding:11px 13px;border-left:3.5px solid var(--c,var(--blue));background:rgba(69,123,157,.04);transition:all .25s}
+.gp-step.active{background:rgba(69,123,157,.1);border-left-color:var(--green)}
+.gp-step.done{opacity:.42;background:rgba(42,157,143,.04);border-left-color:var(--green)}
+.gp-step h4{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.8rem;display:flex;align-items:center;gap:6px}
+.gp-step p{font-size:.72rem;color:var(--ink2);line-height:1.5;margin-top:4px}
+.gp-chk{width:17px;height:17px;border-radius:50%;border:2px solid var(--ink3);display:flex;align-items:center;justify-content:center;font-size:.52rem;flex-shrink:0}
+.gp-step.done .gp-chk{background:var(--green);border-color:var(--green);color:white}
+.gp-step.done .gp-chk::after{content:'✓'}
+.gp-curio{padding:13px 16px;border-top:1.5px solid var(--bdr);flex-shrink:0}
+.curio-lbl{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.curio-card{border-radius:var(--rs);padding:10px 12px;background:linear-gradient(135deg,rgba(59,130,196,.08),rgba(42,157,143,.06));border:1.5px solid var(--bdr2);font-size:.72rem;line-height:1.55;color:var(--ink2);display:flex;gap:8px;align-items:flex-start;min-height:62px;transition:opacity .3s}
+.curio-card.fade{opacity:0}
+.curio-ico{font-size:1.3rem;flex-shrink:0;margin-top:1px}
+.curio-nav{display:flex;gap:5px;margin-top:8px;justify-content:flex-end}
+.cdots{display:flex;gap:4px;align-items:center;flex:1}
+.cdot{width:5px;height:5px;border-radius:50%;background:var(--bdr);transition:background .2s}
+.cdot.on{background:var(--blue)}
+.cbtn{background:none;border:1.5px solid var(--bdr);color:var(--blue);width:24px;height:24px;border-radius:50%;font-size:.78rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.cbtn:hover{background:var(--blue);color:white;border-color:var(--blue)}
+
+/* tip bubble */
+.tip{position:absolute;z-index:80;background:#FEFCE8;border:2px solid var(--amber);border-radius:10px;padding:9px 28px 9px 11px;max-width:210px;box-shadow:3px 4px 14px rgba(0,0,0,.13);font-size:.72rem;color:#333;line-height:1.45;pointer-events:none}
+[data-theme="dark"] .tip{background:#2d2a14;color:#f0e8c8}
+.tip.err{background:#FEF2F2;border-color:var(--red)}
+[data-theme="dark"] .tip.err{background:#2a1414;color:#fcd0d0}
+.tip-x{position:absolute;top:5px;right:7px;background:none;border:none;font-size:.78rem;color:#888;cursor:pointer;pointer-events:auto}
+
+/* ── SUCCESS ─────────────────────────────────── */
+#suc-ov{position:fixed;inset:0;z-index:5000;background:rgba(17,24,39,.92);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s}
+#suc-ov.show{opacity:1;visibility:visible}
+.suc-card{background:var(--bg2);border-radius:22px;padding:38px 42px;text-align:center;max-width:440px;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:pop .4s cubic-bezier(.34,1.56,.64,1) both}
+.suc-ico{font-size:4.5rem;display:block;margin-bottom:13px;animation:bounce 1s ease infinite}
+.suc-card h2{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.65rem;color:var(--green);margin-bottom:8px}
+.suc-card p{font-size:.86rem;color:var(--ink2);line-height:1.65;margin-bottom:22px}
+.suc-fact{background:var(--bg3);border-radius:10px;padding:12px 14px;text-align:left;font-size:.76rem;color:var(--ink2);line-height:1.55;margin-bottom:20px;border-left:3px solid var(--amber)}
+.suc-fact strong{color:var(--ink);display:block;margin-bottom:3px}
+.suc-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-out{background:none;border:2px solid var(--bdr);color:var(--ink);padding:10px 22px;border-radius:30px;font-weight:600;font-size:.86rem;transition:all .18s}
+.btn-out:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ── SHELLS ──────────────────────────────────── */
+.sh-remote{width:144px;background:#17172b;border-radius:24px 24px 34px 34px;padding:13px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid #2a2a44;box-shadow:var(--sh-lg),inset 0 1px 0 rgba(255,255,255,.06)}
+.sh-tv{width:310px;background:#1a1a2e;border-radius:12px 12px 5px 5px;padding:11px;border:3px solid #2a2a44;box-shadow:var(--sh-lg);display:flex;flex-direction:column;align-items:center;gap:7px}
+.tv-stand{width:56px;height:18px;background:#2a2a44;border-radius:0 0 7px 7px}
+.tv-base{width:96px;height:7px;background:#1a1a2e;border:2px solid #2a2a44;border-radius:4px}
+.sh-coffee{width:186px;background:#231a10;border-radius:13px 13px 5px 5px;padding:11px;border:2px solid #3d2c18;box-shadow:var(--sh-lg);display:flex;flex-direction:column;align-items:center;gap:6px}
+.sh-fridge{width:186px;background:#dce3ea;border-radius:13px;border:2px solid #b8c5d0;box-shadow:var(--sh-lg);display:flex;flex-direction:column;overflow:hidden}
+[data-theme="dark"] .sh-fridge{background:#2a3340;border-color:#3a4552}
+.fr-top{background:#cfd8e0;padding:9px 11px;flex:1.4;display:flex;flex-direction:column;align-items:center;gap:6px;border-bottom:3px solid #b0bcc8}
+.fr-bot{background:#dce3ea;padding:9px 11px;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+[data-theme="dark"] .fr-top{background:#283040;border-color:#38455a}
+[data-theme="dark"] .fr-bot{background:#2a3340}
+.sh-stove{width:205px;background:#f0ece8;border-radius:13px;border:2px solid #d0c8c0;box-shadow:var(--sh-lg);display:flex;flex-direction:column;overflow:hidden}
+[data-theme="dark"] .sh-stove{background:#2a2820;border-color:#3a3830}
+.st-top{background:#2a2520;height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:9px;border-bottom:2px solid #1a1510}
+.st-ctrl{background:#e8e0d8;padding:7px 9px;display:flex;flex-direction:column;align-items:center;gap:6px}
+[data-theme="dark"] .st-ctrl{background:#302e26}
+.sh-micro{width:235px;background:#2a2a3a;border-radius:11px;border:2px solid #3a3a50;box-shadow:var(--sh-lg);display:flex;overflow:hidden}
+.mc-win{background:#0d1520;flex:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:11px;border-right:2px solid #3a3a50}
+.mc-ctrl{background:#222232;flex:1;padding:9px 7px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sh-shower{width:190px;background:#e8f4f8;border-radius:13px;border:2px solid #b0ccd8;box-shadow:var(--sh-lg);display:flex;flex-direction:column;overflow:hidden}
+[data-theme="dark"] .sh-shower{background:#1a2d38;border-color:#2a4050}
+.sh-top{background:#c8e0ec;padding:9px 11px;display:flex;flex-direction:column;align-items:center;gap:6px;border-bottom:2px solid #a0bcc8}
+.sh-bot{background:#e8f4f8;padding:9px 11px;display:flex;flex-direction:column;align-items:center;gap:6px}
+[data-theme="dark"] .sh-top{background:#1e3848;border-color:#2a4858}
+[data-theme="dark"] .sh-bot{background:#1a2d38}
+.sh-radio{width:220px;background:#f5e6c8;border-radius:13px;border:2px solid #d4b870;box-shadow:var(--sh-lg);display:flex;flex-direction:column;overflow:hidden}
+[data-theme="dark"] .sh-radio{background:#2a2010;border-color:#4a3820}
+.rd-top{background:#e8d8b0;padding:9px 11px;display:flex;flex-direction:column;align-items:center;gap:6px;border-bottom:2px solid #c8b870}
+.rd-bot{background:#f5e6c8;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+[data-theme="dark"] .rd-top{background:#241c08;border-color:#4a3820}
+[data-theme="dark"] .rd-bot{background:#2a2010}
+
+/* ── ANIMATIONS ──────────────────────────────── */
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes snap{0%{transform:scale(1.1)}60%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes cfal{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(85px) rotate(520deg);opacity:0}}
+@keyframes tpulse{0%,100%{box-shadow:0 0 0 4px rgba(233,162,59,.45)}50%{box-shadow:0 0 0 9px rgba(233,162,59,.1)}}
+@keyframes rowpulse{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 2px rgba(233,162,59,.35)}}
+@keyframes badflash{0%{transform:scale(1.3)}25%{transform:scale(1.05) translateX(-4px)}50%{transform:scale(1.2) translateX(4px)}75%{transform:scale(1.05) translateX(-2px)}100%{transform:scale(1)}}
+.snapped{animation:snap .26s ease}
+.cfp{position:absolute;width:7px;height:7px;border-radius:2px;animation:cfal .7s ease forwards;pointer-events:none;z-index:500}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media(max-width:760px){
+  #asm.active{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .guide-panel{max-height:270px}
+  nav{padding:0 12px}
+  .nav-logo{font-size:1rem;margin-right:10px}
+  #home{padding:22px 14px}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .wire-wrap{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="sp-eye">Simulador Interativo de Montagem</div>
+  <div class="sp-logo">Montando <em>&</em><br>Aprendendo</div>
+  <p class="sp-sub">Monte aparelhos reais, conecte os fios clicando nos terminais e ligue na tomada. Aprenda engenharia fazendo.</p>
+  <div class="sp-stats">
+    <div class="sp-stat"><div class="n">8</div><div class="l">Projetos</div></div>
+    <div class="sp-stat"><div class="n">3</div><div class="l">Mecânicas</div></div>
+    <div class="sp-stat"><div class="n">60+</div><div class="l">Curiosidades</div></div>
+  </div>
+  <button class="btn-cta" onclick="leaveSplash()">Começar a Montar →</button>
+</div>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="goHome();return false">Montando <em>&</em> Aprendendo</a>
+  <div class="nav-links">
+    <button class="nav-link active" id="nl-home" onclick="goHome()">🏠 Início</button>
+    <button class="nav-link" id="nl-asm">🔧 Montagem</button>
+    <button class="nav-link" id="nl-about" onclick="goAbout()">📖 Sobre</button>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="nav-actions">
+    <div class="prog-wrap">
+      <div class="prog-out"><div class="prog-in" id="navProg"></div></div>
+      <span id="npTxt">—</span>
+    </div>
+    <button class="nav-btn" id="sndBtn" onclick="toggleSound()">🔊 Som</button>
+    <button class="nav-btn" id="thmBtn" onclick="toggleTheme()">🌙 Escuro</button>
+  </div>
+</nav>
+
+<div id="home" class="screen active">
+  <div class="home-hero">
+    <h1>O que vamos <em>montar</em> hoje?</h1>
+    <p>Escolha um aparelho, encaixe as peças, clique nos terminais para conectar os fios e ligue na tomada. Cada etapa ensina engenharia real.</p>
+  </div>
+  <div class="sec-lbl">📦 Projetos Disponíveis</div>
+  <div class="pgrid" id="pgrid"></div>
+</div>
+
+<div id="about" class="screen">
+  <div class="ab-hero">
+    <div class="eye">🎓 Plataforma Educativa</div>
+    <h1>Aprender fazendo é<br><em>mais eficiente</em></h1>
+    <p class="ab-lead">Montando & Aprendendo é um simulador interativo que ensina como aparelhos domésticos funcionam por dentro — de forma lúdica, visual e progressiva.</p>
+    <p>Cada projeto combina três mecânicas em sequência obrigatória: montar as peças arrastando, conectar fios clicando nos terminais elétricos, e ligar na tomada. Você não pula etapas — igual à vida real.</p>
+    <p>Cada curiosidade é baseada em física e engenharia verificada. Não simplificamos além do que preserva a essência verdadeira do princípio.</p>
+  </div>
+  <div class="ab-sec">
+    <h2>🎯 Objetivo</h2>
+    <p>Desmistificar automação e engenharia elétrica mostrando que micro-ondas, geladeiras e rádios são sistemas compreensíveis feitos de peças com funções claras. Projetado para estudantes de técnico, curiosos e qualquer um que já desmontou algo só para ver como funciona.</p>
+  </div>
+  <div class="ab-sec">
+    <h2>⚙️ As Três Mecânicas</h2>
+    <div class="mechs">
+      <div class="mech"><span class="mi">🧩</span><div><h3>Montar as Peças</h3><p>Arraste cada componente para o encaixe correto. Ao encaixar, uma dica técnica explica o que aquela peça faz e como funciona.</p></div></div>
+      <div class="mech"><span class="mi">⚡</span><div><h3>Conectar os Fios</h3><p>Clique num terminal de origem — ele acende em âmbar. Clique no terminal de destino correto — o fio é desenhado permanentemente. A ordem dos fios importa e uma lista lateral mostra o progresso.</p></div></div>
+      <div class="mech"><span class="mi">🔌</span><div><h3>Ligar na Tomada</h3><p>Com hardware e fios prontos, clique na tomada para energizar o aparelho e completar o projeto.</p></div></div>
+    </div>
+  </div>
+  <div class="ab-sec">
+    <h2>📦 Projetos</h2>
+    <div class="ab-cards">
+      <div class="acard"><span class="ai">📱</span><h3>Controle Remoto</h3><p>IR, LED 940nm, protocolo NEC.</p></div>
+      <div class="acard"><span class="ai">📺</span><h3>Televisor LED</h3><p>LCD, backlight, HDMI, PSU.</p></div>
+      <div class="acard"><span class="ai">☕</span><h3>Cafeteira</h3><p>Boiler, bomba 9 bar, efeito Joule.</p></div>
+      <div class="acard"><span class="ai">🧊</span><h3>Geladeira</h3><p>Ciclo de refrigeração, R-134a.</p></div>
+      <div class="acard"><span class="ai">🍳</span><h3>Fogão Elétrico</h3><p>Vitrocerâmico, nichrome, PWM.</p></div>
+      <div class="acard"><span class="ai">📦</span><h3>Micro-ondas</h3><p>Magnetron 2,45GHz, Faraday.</p></div>
+      <div class="acard"><span class="ai">🚿</span><h3>Chuveiro</h3><p>Resistência blindada, pressostat.</p></div>
+      <div class="acard"><span class="ai">📻</span><h3>Rádio AM/FM</h3><p>Antena, circuito LC, amplificador.</p></div>
+    </div>
+  </div>
+  <div class="ab-cta">
+    <h3>Pronto para montar?</h3>
+    <p>Sem pré-requisitos, só curiosidade.</p>
+    <button class="btn-cta" onclick="goHome()">Ver Projetos →</button>
+  </div>
+</div>
+
+<div id="asm" class="screen">
+  <div class="workspace">
+    <div class="ws-hdr">
+      <span class="ws-num" id="wsNum">01</span>
+      <div>
+        <div class="ws-ttl" id="wsTtl">—</div>
+        <div class="ws-dsc" id="wsDsc">—</div>
+      </div>
+    </div>
+    <div class="mtabs">
+      <button class="mtab active" id="tab-a" onclick="setMode('assemble')">🧩 Montar Peças</button>
+      <button class="mtab locked" id="tab-w" onclick="setMode('wire')">⚡ Conectar Fios <span class="lock-ico" id="lk-w">🔒</span></button>
+      <button class="mtab locked" id="tab-p" onclick="setMode('plug')">🔌 Ligar Tomada <span class="lock-ico" id="lk-p">🔒</span></button>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="wc"></canvas>
+      <div class="stage-hint" id="stHint"></div>
+      <div class="stage-content" id="stgCnt"></div>
+      <button class="wdone-btn" id="wDoneBtn" onclick="finishWiring()">✓ Fios Prontos</button>
+    </div>
+    <div class="ptray" id="ptray">
+      <div class="tray-lbl">📦 Depósito de Peças — Arraste para o encaixe correto</div>
+      <div class="tray-parts" id="trayParts"></div>
+    </div>
+  </div>
+  <div class="guide-panel">
+    <div class="gp-head"><h2 id="gpTtl">Guia de Montagem</h2><p id="gpSub">Complete os 3 estágios</p></div>
+    <div class="gp-steps" id="gpSteps"></div>
+    <div class="gp-curio">
+      <div class="curio-lbl">🔬 Você Sabia?</div>
+      <div class="curio-card" id="curioCard"><span class="curio-ico">💡</span><span id="curioTxt">Selecione um projeto!</span></div>
+      <div class="curio-nav">
+        <div class="cdots" id="cdots"></div>
+        <button class="cbtn" onclick="prevC()">‹</button>
+        <button class="cbtn" onclick="nextC()">›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="suc-ov">
+  <div class="suc-card">
+    <span class="suc-ico" id="sIco">🎉</span>
+    <h2 id="sTtl">Concluído!</h2>
+    <p id="sMsg">Parabéns!</p>
+    <div class="suc-fact" id="sFact"><strong>💡 Curiosidade Final</strong></div>
+    <div class="suc-btns">
+      <button class="btn-out" onclick="goHome()">← Projetos</button>
+      <button class="btn-cta" style="padding:11px 24px;font-size:.88rem" onclick="restartProj()">Montar Novamente</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ AUDIO ════════════════════════════════════════════ */
+let actx=null,sndOn=true;
+const gac=()=>{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx};
+function tone(f,t,d,v=.22,sf=null){
+  if(!sndOn)return;
+  try{
+    const c=gac(),o=c.createOscillator(),g=c.createGain();
+    o.connect(g);g.connect(c.destination);
+    o.type=t;o.frequency.setValueAtTime(sf||f,c.currentTime);
+    if(sf)o.frequency.exponentialRampToValueAtTime(f,c.currentTime+d*.5);
+    g.gain.setValueAtTime(v,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);
+    o.start();o.stop(c.currentTime+d);
+  }catch(e){}
+}
+const sSnap =()=>{tone(660,'square',.08,.17);setTimeout(()=>tone(880,'square',.06,.13),50)};
+const sErr  =()=>tone(180,'sawtooth',.22,.14,260);
+const sConn =()=>{tone(520,'sine',.08,.15);setTimeout(()=>tone(660,'sine',.1,.18),70)};
+const sPlug =()=>{tone(220,'sine',.1,.2);setTimeout(()=>tone(330,'sine',.1,.2),80);setTimeout(()=>tone(520,'sine',.22,.25),160)};
+const sWin  =()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,'sine',.25,.2),i*120));
+const sCk   =()=>tone(800,'sine',.05,.07);
+
+function toggleSound(){
+  sndOn=!sndOn;
+  const b=document.getElementById('sndBtn');
+  b.textContent=sndOn?'🔊 Som':'🔇 Mudo';
+  b.classList.toggle('on',!sndOn);
+}
+
+/* ══ THEME ════════════════════════════════════════════ */
+function toggleTheme(){
+  const h=document.documentElement;
+  const d=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme',d?'light':'dark');
+  document.getElementById('thmBtn').textContent=d?'🌙 Escuro':'☀️ Claro';
+  sCk();
+}
+
+/* ══ PROJECT DATA ═════════════════════════════════════ */
+const P={
+remote:{
+  name:"Controle Remoto",icon:"📱",color:"#3B82C4",diff:"Fácil",
+  guideTitle:"Controle IR",gpSub:"Montar · Cabear · Ligar",
+  sIco:"📱",sTtl:"Controle Montado!",
+  sMsg:"Você montou um controle infravermelho! Por trás de cada botão há um chip codificando pulsos de luz invisível a 38kHz.",
+  sFact:"O primeiro controle remoto (1955, Zenith 'Lazy Bones') usava um fio físico conectado à TV. O IR sem fio chegou nos anos 80!",
+  curios:[
+    {i:"🔴",t:"A luz IR a 940nm é invisível ao olho humano — mas a câmera do celular enxerga! Aperte um botão e teste."},
+    {i:"📡",t:"O receptor IR filtra exatamente 38kHz para ignorar luz solar e lâmpadas. É sintonizado como uma rádio."},
+    {i:"🔋",t:"Duas pilhas AA em série = 3V. O microchip opera a 3V e consome apenas 0,01mA em standby — dura 2 anos."},
+    {i:"🕹️",t:"Protocolo NEC (1982): cada botão envia 32 bits binários em pulsos IR. Ainda é o padrão mais usado no mundo."},
+    {i:"⚡",t:"~5mA ao pressionar, 0,01mA em espera. Por isso as pilhas duram 1-2 anos com uso diário normal."},
+    {i:"📺",t:"TVs antigas usavam ultrassom mecânico (varetas de alumínio) como controle. Muito sensível a barulho ambiente!"},
+    {i:"🌞",t:"O sol emite IR. A portadora de 38kHz permite ao receptor distinguir o sinal do controle da luz solar."},
+    {i:"🔬",t:"LED IR é feito de arseneto de gálio (GaAs) — ao receber elétrons, emite fótons na junção PN semicondutora."},
+  ],
+  parts:[
+    {id:"pr-s",name:"Visor LCD",ico:"📺",tag:"Display",c:"#3B82C4",ck:"#1e4d8c",slot:"sr-s",tip:"LCD: cristais líquidos entre polarizadores — tensão gira os cristais, bloqueando ou liberando a luz do backlight."},
+    {id:"pr-b",name:"Pilhas AA",ico:"🔋",tag:"3V DC",c:"#E9A23B",ck:"#a06c1a",slot:"sr-b",tip:"Pilha alcalina: reação de MnO₂ + Zn em KOH. A diferença de potencial químico gera diferença de potencial elétrico."},
+    {id:"pr-k",name:"Teclado",ico:"🎛️",tag:"Keypad",c:"#7C3AED",ck:"#4c1d95",slot:"sr-k",tip:"Borracha condutora: cada botão tem uma cúpula com pastilha de carbono que fecha dois contatos na PCB."},
+    {id:"pr-i",name:"LED IR",ico:"🔴",tag:"940nm",c:"#E63946",ck:"#9a1520",slot:"sr-i",tip:"GaAs emite fótons a 940nm — comprimento que atravessa vidro e plástico e é detectado pelo receptor da TV."},
+  ],
+  wires:[
+    {id:"w1",from:"wt-bp",to:"wt-vcc",lbl:"VCC +3V",c:"#ff4444"},
+    {id:"w2",from:"wt-bn",to:"wt-gnd",lbl:"GND 0V",c:"#888"},
+    {id:"w3",from:"wt-ir",to:"wt-irin",lbl:"Sinal IR",c:"#E9A23B"},
+  ],
+  wireNodes:[
+    {id:"wt-bp",  lbl:"(+) 3V",  c:"#ff4444",top:"30px",left:"22px"},
+    {id:"wt-bn",  lbl:"(−) GND", c:"#888",   top:"65px",left:"22px"},
+    {id:"wt-vcc", lbl:"VCC",     c:"#ff4444",top:"30px",left:"192px"},
+    {id:"wt-gnd", lbl:"GND",     c:"#888",   top:"65px",left:"192px"},
+    {id:"wt-ir",  lbl:"IR Out",  c:"#E9A23B",top:"105px",left:"192px"},
+    {id:"wt-irin",lbl:"LED In",  c:"#E9A23B",top:"105px",left:"107px"},
+  ],
+  wireGroups:[{lbl:"PILHAS",side:"left",top:"12px",left:"12px"},{lbl:"PLACA",side:"right",top:"12px",right:"12px"},{lbl:"LED IR",side:"right",bottom:"12px",right:"12px"}],
+  rShell:rRemote,rPlug:()=>plugHtml('controle','📱'),
+},
+tv:{
+  name:"Televisor LED",icon:"📺",color:"#1D4ED8",diff:"Médio",
+  guideTitle:"TV LED 32\"",gpSub:"Montar · Cabear · Ligar",
+  sIco:"📺",sTtl:"TV Montada!",
+  sMsg:"TV montada! O painel LCD não emite luz — o backlight LED ilumina cada pixel que filtra as cores RGB.",
+  sFact:"Uma TV 32\" Full HD tem 6.220.800 subpixels (2.073.600 pixels × 3 subpixels RGB) controlados individualmente!",
+  curios:[
+    {i:"💡",t:"TV 'LED' não tem LEDs na tela — tem LEDs de retroiluminação (backlight). A tela é sempre LCD de cristal líquido."},
+    {i:"🎨",t:"Pixels não geram cor — filtram. O backlight é branco e os filtros RGB de cada subpixel selecionam a cor final."},
+    {i:"📡",t:"HDMI 2.1 transmite até 48 Gbps em 19 pinos — suficiente para 8K a 120fps com HDR completo."},
+    {i:"⚡",t:"TV CRT 32\" consumia ~180W. TV LED 32\" consome ~30W. Redução de 83% para a mesma imagem."},
+    {i:"🔊",t:"Fabricantes usam alto-falantes ruins propositalmente — a margem de lucro de soundbars é muito maior."},
+    {i:"📺",t:"Sinal analógico foi desligado no Brasil em 31/03/2023. Agora só existe ISDB-T (padrão japonês-brasileiro)."},
+    {i:"🖥️",t:"Hz = quantos frames por segundo a tela exibe. 60Hz = 60 imagens/s. 120Hz é mais suave em movimento rápido."},
+    {i:"🌈",t:"HDR não aumenta resolução — aumenta contraste e gama de cores. É sobre brilho e profundidade, não pixels."},
+  ],
+  parts:[
+    {id:"tv-p",name:"Painel LCD",ico:"🖥️",tag:"1080p",c:"#1D4ED8",ck:"#1e3a8a",slot:"tv-p",tip:"Duas camadas de vidro com cristais líquidos — cada pixel tem um transistor de filme fino (TFT) individual."},
+    {id:"tv-b",name:"Placa Principal",ico:"🔧",tag:"SoC",c:"#059669",ck:"#064e3b",slot:"tv-b",tip:"SoC: processa sinal de vídeo, faz upscaling, decodifica HDCP e controla backlight por PWM."},
+    {id:"tv-s",name:"Alto-Falante",ico:"🔊",tag:"8Ω 10W",c:"#7C3AED",ck:"#4c1d95",slot:"tv-s",tip:"Bobina de voz entre dois ímãs — corrente alternante cria força magnética que vibra o cone de papel."},
+    {id:"tv-f",name:"Fonte (PSU)",ico:"⚡",tag:"30W SMPS",c:"#E63946",ck:"#9a1520",slot:"tv-f",tip:"SMPS: transistores chaveando a 100kHz convertem 127V AC em 12V e 5V DC com alta eficiência."},
+  ],
+  wires:[
+    {id:"w1",from:"wt-tp",to:"wt-12v",lbl:"12V DC",c:"#ff4444"},
+    {id:"w2",from:"wt-tn",to:"wt-tg", lbl:"GND",  c:"#888"},
+    {id:"w3",from:"wt-ta",to:"wt-ts", lbl:"Áudio", c:"#7C3AED"},
+  ],
+  wireNodes:[
+    {id:"wt-tp",lbl:"12V+",    c:"#ff4444",top:"30px",left:"22px"},
+    {id:"wt-tn",lbl:"GND",     c:"#888",   top:"65px",left:"22px"},
+    {id:"wt-12v",lbl:"12V In", c:"#ff4444",top:"30px",left:"192px"},
+    {id:"wt-tg", lbl:"GND",    c:"#888",   top:"65px",left:"192px"},
+    {id:"wt-ta", lbl:"Audio",  c:"#7C3AED",top:"105px",left:"192px"},
+    {id:"wt-ts", lbl:"Spk In", c:"#7C3AED",top:"105px",left:"107px"},
+  ],
+  wireGroups:[{lbl:"FONTE",side:"left",top:"12px",left:"12px"},{lbl:"PLACA",side:"right",top:"12px",right:"12px"},{lbl:"SPEAKER",side:"right",bottom:"12px",right:"12px"}],
+  rShell:rTV,rPlug:()=>plugHtml('televisor','📺'),
+},
+coffee:{
+  name:"Cafeteira Elétrica",icon:"☕",color:"#B45309",diff:"Médio",
+  guideTitle:"Cafeteira Espresso",gpSub:"Montar · Cabear · Ligar",
+  sIco:"☕",sTtl:"Cafeteira Pronta!",
+  sMsg:"Cafeteira montada! Água a 94°C forçada a 9 bar pelo café — extração perfeita em 25-30 segundos.",
+  sFact:"Espresso patenteado em Turim em 1884 por Angelo Moriondo. Levou 30 anos para se popularizar na Itália!",
+  curios:[
+    {i:"💧",t:"9 bar = 9 atm = pressão equivalente a 90 metros de coluna d'água. Isso empurra a água pelo café em 25s."},
+    {i:"🌡️",t:"92-96°C é a faixa ideal. Acima extrai amargos, abaixo fica ácido. 4°C de diferença muda completamente o sabor."},
+    {i:"⚙️",t:"Bomba ULKA EP5 move pistão 60×/segundo — sincronizada com a frequência da rede elétrica (60Hz no Brasil)."},
+    {i:"☕",t:"Filtro de papel foi inventado em 1908 por Melitta Bentz — furou o fundo de uma panela e usou papel de caderno."},
+    {i:"🔥",t:"Nichrome (Ni80%Cr20%) aquece por efeito Joule: P = I²×R. 100% da energia elétrica vira calor."},
+    {i:"🧪",t:"PP (Polipropileno) do reservatório suporta 130°C sem liberar BPA — obrigatório no Brasil desde 2011."},
+    {i:"🌿",t:"A crema do espresso é CO₂ liberado do café sendo emulsificado pela pressão — é um coloide estável."},
+    {i:"⏱️",t:"Extração ideal: 25-30s para 30ml. Rápido = subextraído (azedo). Lento = superextraído (amargo)."},
+  ],
+  parts:[
+    {id:"cf-t",name:"Reservatório",ico:"💧",tag:"1,2L PP",c:"#3B82C4",ck:"#1e4d8c",slot:"cf-t",tip:"PP sem BPA — suporta 130°C. Nível visível por faixa translúcida. Removível para preenchimento fácil."},
+    {id:"cf-b",name:"Boiler",ico:"🌡️",tag:"1200W",c:"#E63946",ck:"#9a1520",slot:"cf-b",tip:"Resistência de nichrome imersa em água — 1200W aquece 150ml de 20°C para 95°C em ~30 segundos."},
+    {id:"cf-f",name:"Porta-Filtro",ico:"🫙",tag:"Filtro",c:"#E9A23B",ck:"#a06c1a",slot:"cf-f",tip:"Café compactado (puck) cria resistência hidráulica uniforme — essa resistência gera a crema característica."},
+    {id:"cf-p",name:"Bomba 9bar",ico:"⚙️",tag:"ULKA EP5",c:"#2A9D8F",ck:"#14665f",slot:"cf-p",tip:"ULKA EP5: padrão mundial para cafeteiras domésticas. Opera a 48W com vida útil de ~3000 horas."},
+  ],
+  wires:[
+    {id:"w1",from:"wt-cl",to:"wt-ch",lbl:"Fase 220V",c:"#ff4444"},
+    {id:"w2",from:"wt-cn",to:"wt-cg",lbl:"Neutro",  c:"#888"},
+    {id:"w3",from:"wt-cp",to:"wt-cb",lbl:"Bomba",   c:"#E9A23B"},
+  ],
+  wireNodes:[
+    {id:"wt-cl",lbl:"Fase",   c:"#ff4444",top:"30px",left:"22px"},
+    {id:"wt-cn",lbl:"Neutro", c:"#888",   top:"65px",left:"22px"},
+    {id:"wt-ch",lbl:"Calor+", c:"#ff4444",top:"30px",left:"192px"},
+    {id:"wt-cg",lbl:"GND",    c:"#888",   top:"65px",left:"192px"},
+    {id:"wt-cb",lbl:"Bomba+", c:"#E9A23B",top:"105px",left:"192px"},
+    {id:"wt-cp",lbl:"Bomba",  c:"#E9A23B",top:"105px",left:"107px"},
+  ],
+  wireGroups:[{lbl:"ENTRADA",side:"left",top:"12px",left:"12px"},{lbl:"BOILER",side:"right",top:"12px",right:"12px"},{lbl:"BOMBA",side:"right",bottom:"12px",right:"12px"}],
+  rShell:rCoffee,rPlug:()=>plugHtml('cafeteira','☕'),
+},
+fridge:{
+  name:"Geladeira Frost-Free",icon:"🧊",color:"#0891B2",diff:"Avançado",
+  guideTitle:"Geladeira FF",gpSub:"Montar · Cabear · Ligar",
+  sIco:"🧊",sTtl:"Geladeira Montada!",
+  sMsg:"Ciclo completo! Compressor → Condensador → Válvula de expansão → Evaporador. A geladeira remove calor, não cria frio!",
+  sFact:"O ciclo de refrigeração foi descrito por Lord Kelvin em 1852. A primeira geladeira doméstica comercial foi a GE Monitor-Top em 1927!",
+  curios:[
+    {i:"♻️",t:"A geladeira não 'produz frio' — ela bombeia calor de dentro para fora. É uma bomba de calor em reverso."},
+    {i:"🧪",t:"R-134a (tetrafluoretano) substituiu o R-12 (freon) em 1994. R-32 atual tem GWP 67% menor."},
+    {i:"⚡",t:"Geladeira A+++ consome ~100 kWh/ano. Modelo antigo: ~500 kWh/ano. 80% menos energia, mesma função."},
+    {i:"🌡️",t:"Frost-Free: resistor aquece o evaporador por ~20min a cada 8h para derreter gelo — timer automático."},
+    {i:"🔊",t:"O 'clique' é o termostato bimetálico — lâminas de dois metais se curvam com temperatura e abrem o circuito."},
+    {i:"🏭",t:"O compressor é selado hermeticamente em óleo mineral. Nunca precisa manutenção, dura 15-20 anos."},
+    {i:"❄️",t:"O gás muda de estado (líquido↔gás) absorvendo e liberando calor. Esse ciclo termodinâmico é o coração da geladeira."},
+    {i:"🚪",t:"A borracha da porta tem ímãs permanentes. Por lei, devem poder ser abertos por dentro — segurança contra crianças."},
+  ],
+  parts:[
+    {id:"fr-c",name:"Compressor",ico:"🔩",tag:"1/5 HP",c:"#E63946",ck:"#9a1520",slot:"fr-c",tip:"Motor hermético + pistão em óleo. Comprime vapor R-134a de ~0,5 bar para ~12 bar."},
+    {id:"fr-f",name:"Ventilador",ico:"💨",tag:"BLDC 3W",c:"#3B82C4",ck:"#1e4d8c",slot:"fr-f",tip:"Motor BLDC sem escovas circula ar pelo evaporador. Sem ele, só a área frontal esfriaria."},
+    {id:"fr-s",name:"Prateleiras",ico:"📦",tag:"Vidro T.",c:"#7C3AED",ck:"#4c1d95",slot:"fr-s",tip:"Vidro temperado: 5× mais resistente, não absorve odores, quebra em fragmentos pequenos (seguro)."},
+    {id:"fr-t",name:"Termostato",ico:"🌡️",tag:"NTC",c:"#2A9D8F",ck:"#14665f",slot:"fr-t",tip:"Sensor NTC: resistência cai com aumento de temperatura. Precisão de 0,1°C para controle fino."},
+  ],
+  wires:[
+    {id:"w1",from:"wt-fl",to:"wt-fc",lbl:"Fase Comp.",c:"#ff4444"},
+    {id:"w2",from:"wt-fn",to:"wt-fg",lbl:"Neutro",    c:"#888"},
+    {id:"w3",from:"wt-ft",to:"wt-ftc",lbl:"Sensor T°",c:"#0891B2"},
+  ],
+  wireNodes:[
+    {id:"wt-fl", lbl:"Fase",    c:"#ff4444",top:"30px",left:"22px"},
+    {id:"wt-fn", lbl:"Neutro",  c:"#888",   top:"65px",left:"22px"},
+    {id:"wt-fc", lbl:"Motor+",  c:"#ff4444",top:"30px",left:"192px"},
+    {id:"wt-fg", lbl:"GND",     c:"#888",   top:"65px",left:"192px"},
+    {id:"wt-ftc",lbl:"Ctrl In", c:"#0891B2",top:"105px",left:"192px"},
+    {id:"wt-ft", lbl:"Sensor",  c:"#0891B2",top:"105px",left:"107px"},
+  ],
+  wireGroups:[{lbl:"ENTRADA",side:"left",top:"12px",left:"12px"},{lbl:"COMPRESSOR",side:"right",top:"12px",right:"12px"},{lbl:"TERMOSTATO",side:"right",bottom:"12px",right:"12px"}],
+  rShell:rFridge,rPlug:()=>plugHtml('geladeira','🧊'),
+},
+stove:{
+  name:"Fogão Vitrocerâmico",icon:"🍳",color:"#9A3412",diff:"Médio",
+  guideTitle:"Fogão Elétrico",gpSub:"Montar · Cabear · Ligar",
+  sIco:"🍳",sTtl:"Fogão Montado!",
+  sMsg:"Fogão vitrocerâmico pronto! O vidro CERAN transmite calor dos resistores diretamente à panela sem se danificar.",
+  sFact:"Efeito Joule (1841): Q = I²·R·t — 100% da energia elétrica vira calor em uma resistência. Descoberta de James Prescott Joule!",
+  curios:[
+    {i:"🔥",t:"Nichrome (Ni80%Cr20%) aquece até 1200°C sem oxidar. Cr₂O₃ forma uma camada protetora na superfície do fio."},
+    {i:"🏺",t:"CERAN (Schott): coeficiente de expansão ~0. Suporta de -40°C a 700°C sem rachar. Criado em 1971 na Alemanha."},
+    {i:"⚡",t:"Fogão elétrico: ~100% de eficiência energética. Fogão a gás: ~40-55%. Elétrico é mais eficiente termicamente."},
+    {i:"🧲",t:"Fogão de indução é diferente: campo magnético induz corrente na panela de ferro — aquece a panela, nunca o vidro."},
+    {i:"🔢",t:"PWM: o resistor liga/desliga rapidamente. 50% do tempo ligado = 50% da potência. Mais eficiente que variar tensão."},
+    {i:"🌡️",t:"Sensor no vitrocerâmico avisa quando está quente (>50°C) mesmo após desligar — prevenção de queimaduras."},
+    {i:"⚗️",t:"Aço inox 18/10: 18% Cr (forma Cr₂O₃ protetor) + 10% Ni (brilho e resistência a ácidos dos alimentos)."},
+    {i:"🔌",t:"Fogão elétrico usa tomada 20-32A exclusiva. A corrente alta exige fiação especial — diferente das tomadas normais."},
+  ],
+  parts:[
+    {id:"st-g",name:"Vitrocerâmico",ico:"🔲",tag:"CERAN",c:"#1C1C2E",ck:"#0a0a14",slot:"st-g",tip:"Schott CERAN: expansão térmica ~0,03×10⁻⁶/K — praticamente não se expande. Não racha com choques térmicos."},
+    {id:"st-r",name:"Resistor",ico:"🌀",tag:"2000W",c:"#E63946",ck:"#9a1520",slot:"st-r",tip:"2000W a 220V = 9,09A. R = V²/P = 24,2Ω. Efeito Joule: P = I²R = 100% em calor."},
+    {id:"st-k",name:"Controles",ico:"🎚️",tag:"PWM",c:"#B45309",ck:"#713207",slot:"st-k",tip:"Potenciômetro conectado a relé de estado sólido — define o duty cycle PWM da resistência."},
+    {id:"st-t",name:"Bandeja Inox",ico:"🪣",tag:"18/10",c:"#475569",ck:"#1e293b",slot:"st-t",tip:"18% Cr + 10% Ni: Cr forma óxido protetor, Ni garante brilho e resistência a ácidos dos alimentos."},
+  ],
+  wires:[
+    {id:"w1",from:"wt-sl",to:"wt-sr",lbl:"Fase 220V",c:"#ff4444"},
+    {id:"w2",from:"wt-sn",to:"wt-sg",lbl:"Neutro",   c:"#888"},
+    {id:"w3",from:"wt-sk",to:"wt-rl",lbl:"Sinal PWM",c:"#B45309"},
+  ],
+  wireNodes:[
+    {id:"wt-sl",lbl:"Fase",    c:"#ff4444",top:"30px",left:"22px"},
+    {id:"wt-sn",lbl:"Neutro",  c:"#888",   top:"65px",left:"22px"},
+    {id:"wt-sr",lbl:"Coil+",   c:"#ff4444",top:"30px",left:"192px"},
+    {id:"wt-sg",lbl:"GND",     c:"#888",   top:"65px",left:"192px"},
+    {id:"wt-rl",lbl:"Relay In",c:"#B45309",top:"105px",left:"192px"},
+    {id:"wt-sk",lbl:"Knob",    c:"#B45309",top:"105px",left:"107px"},
+  ],
+  wireGroups:[{lbl:"TOMADA",side:"left",top:"12px",left:"12px"},{lbl:"RESISTOR",side:"right",top:"12px",right:"12px"},{lbl:"CONTROLE",side:"right",bottom:"12px",right:"12px"}],
+  rShell:rStove,rPlug:()=>plugHtml('fogão','🍳'),
+},
+micro:{
+  name:"Micro-ondas",icon:"📦",color:"#6D28D9",diff:"Avançado",
+  guideTitle:"Forno Micro-ondas",gpSub:"Montar · Cabear · Ligar",
+  sIco:"📦",sTtl:"Micro-ondas Pronto!",
+  sMsg:"Montado! O magnetron gera ondas a 2,45GHz que fazem moléculas de H₂O vibrarem 2,45 bilhões de vezes/segundo gerando calor por fricção.",
+  sFact:"Percy Spencer (Raytheon, 1945) percebeu que o chocolate no bolso derreteu perto de um tubo de radar ativo. Acidente que virou produto!",
+  curios:[
+    {i:"🌊",t:"2,45GHz é a frequência de ressonância da molécula H₂O. A água aquece porque absorve e vibra nessa frequência."},
+    {i:"⚡",t:"O magnetron opera a 4.000V DC! O MOT (transformador de alta tensão) é o componente mais perigoso da casa."},
+    {i:"🔄",t:"O prato gira porque micro-ondas têm nós e ventres — girar distribui a exposição e aquece de forma uniforme."},
+    {i:"🧊",t:"Vidro, cerâmica e papel são transparentes para micro-ondas. O prato de vidro não aquece — só a comida."},
+    {i:"⚠️",t:"Metal reflete micro-ondas criando arco elétrico. Exceto o prato giratório, que usa o fundo como guia-onda."},
+    {i:"🏭",t:"A gaiola de Faraday na porta retém as ondas — malha metálica com buracos menores que 12,2cm (comprimento de onda)."},
+    {i:"🧪",t:"Micro-ondas não ioniza alimentos. Raios-X e gama ionizam (energia muito maior). Micro-ondas é radiação não-ionizante."},
+    {i:"📡",t:"O mesmo princípio é usado em radares militares, comunicações 5G e radares de velocidade (pardais)."},
+  ],
+  parts:[
+    {id:"mc-m",name:"Magnetron",ico:"📡",tag:"2,45GHz",c:"#6D28D9",ck:"#3b0764",slot:"mc-m",tip:"Válvula de vácuo: elétrons giram em campo magnético emitindo micro-ondas a 2,45GHz. Inventado para radar em 1940."},
+    {id:"mc-t",name:"Prato Girat.",ico:"🔄",tag:"3rpm",c:"#059669",ck:"#064e3b",slot:"mc-t",tip:"Motor síncrono a 3-6rpm — lento o suficiente para distribuir ondas em todas as posições do alimento."},
+    {id:"mc-c",name:"Painel Digital",ico:"🖥️",tag:"MCU",c:"#0891B2",ck:"#0e4e6a",slot:"mc-c",tip:"Microcontrolador (8051 ou similar): gerencia timer, potência, defrost e todas as funções. Opera a 3V."},
+    {id:"mc-d",name:"Porta+Trava",ico:"🚪",tag:"3 Chaves",c:"#E63946",ck:"#9a1520",slot:"mc-d",tip:"3 microswitches em série (norma obrigatória): micro-ondas só energiza com as 3 ativadas pela porta fechada."},
+  ],
+  wires:[
+    {id:"w1",from:"wt-ml",to:"wt-mhv",lbl:"Fase 220V",c:"#ff4444"},
+    {id:"w2",from:"wt-mn",to:"wt-mg", lbl:"Neutro",   c:"#888"},
+    {id:"w3",from:"wt-mc",to:"wt-mmg",lbl:"Controle", c:"#6D28D9"},
+  ],
+  wireNodes:[
+    {id:"wt-ml", lbl:"Fase",  c:"#ff4444",top:"30px",left:"22px"},
+    {id:"wt-mn", lbl:"Neutro",c:"#888",   top:"65px",left:"22px"},
+    {id:"wt-mhv",lbl:"HV In", c:"#ff4444",top:"30px",left:"192px"},
+    {id:"wt-mg", lbl:"GND",   c:"#888",   top:"65px",left:"192px"},
+    {id:"wt-mmg",lbl:"Mag In",c:"#6D28D9",top:"105px",left:"192px"},
+    {id:"wt-mc", lbl:"Ctrl",  c:"#6D28D9",top:"105px",left:"107px"},
+  ],
+  wireGroups:[{lbl:"ENTRADA",side:"left",top:"12px",left:"12px"},{lbl:"TRAFO HV",side:"right",top:"12px",right:"12px"},{lbl:"MAGNETRON",side:"right",bottom:"12px",right:"12px"}],
+  rShell:rMicro,rPlug:()=>plugHtml('micro-ondas','📦'),
+},
+shower:{
+  name:"Chuveiro Elétrico",icon:"🚿",color:"#0EA5E9",diff:"Médio",
+  guideTitle:"Chuveiro Elétrico",gpSub:"Montar · Cabear · Ligar",
+  sIco:"🚿",sTtl:"Chuveiro Montado!",
+  sMsg:"Chuveiro pronto! A resistência aquece a água em movimento — menos vazão = mais tempo de contato = água mais quente.",
+  sFact:"O chuveiro elétrico foi inventado no Brasil! A Lorenzetti criou o primeiro modelo comercial em 1936. Somos o maior mercado mundial!",
+  curios:[
+    {i:"💧",t:"A resistência deve estar sempre imersa em água circulante. Ligar sem água a queima em segundos — o pressostat impede isso."},
+    {i:"⚡",t:"5500W a 220V = 25A de corrente. Exige fiação 4mm² e disjuntor exclusivo de 30-40A — circuito separado obrigatório."},
+    {i:"🌡️",t:"Temperatura depende da vazão: menos água = mais tempo de contato com a resistência = água mais quente."},
+    {i:"🔒",t:"Pressostat: membrana ativada pela pressão da água. Sem pressão, não fecha o circuito — protege a resistência."},
+    {i:"🇧🇷",t:"95% dos lares brasileiros têm chuveiro elétrico. EUA, Europa e Ásia usam sistemas centrais de água quente."},
+    {i:"🔧",t:"Resistência blindada: fio nichrome envolto em MgO dentro de tubo de cobre — isolamento elétrico + condução térmica."},
+    {i:"⚗️",t:"Calcário (CaCO₃) é o principal inimigo — precipita na resistência, reduz condução térmica e acelera a queima."},
+    {i:"🌊",t:"Chuveiro pressurizado usa efeito venturi: bocal estreito acelera a água criando baixa pressão que aspira ar — mistura ar+água."},
+  ],
+  parts:[
+    {id:"sh-r",name:"Resistência",ico:"🌀",tag:"5500W",c:"#E63946",ck:"#9a1520",slot:"sh-r",tip:"Resistência blindada: nichrome em tubo de cobre com MgO como isolante. Deve estar sempre imersa em água."},
+    {id:"sh-p",name:"Pressostat",ico:"🔒",tag:"Segurança",c:"#0EA5E9",ck:"#0369a1",slot:"sh-p",tip:"Membrana que detecta pressão da água: só fecha o circuito elétrico quando há fluxo — protege a resistência seca."},
+    {id:"sh-s",name:"Seletor Temp.",ico:"🎚️",tag:"Verão/Inv.",c:"#E9A23B",ck:"#a06c1a",slot:"sh-s",tip:"Coloca resistências em série (verão, ~3400W) ou paralelo (inverno, ~5500W). Sem eletrônica — pura mecânica."},
+    {id:"sh-h",name:"Crivo",ico:"🚿",tag:"Dispersor",c:"#7C3AED",ck:"#4c1d95",slot:"sh-h",tip:"Furos do crivo criam jatos por princípio de Bernoulli — reduzem pressão e aumentam velocidade de saída."},
+  ],
+  wires:[
+    {id:"w1",from:"wt-shl",to:"wt-shr",lbl:"Fase 220V",c:"#ff4444"},
+    {id:"w2",from:"wt-shn",to:"wt-shg",lbl:"Neutro",   c:"#888"},
+    {id:"w3",from:"wt-shps",to:"wt-shrc",lbl:"Pressostat",c:"#0EA5E9"},
+  ],
+  wireNodes:[
+    {id:"wt-shl", lbl:"Fase",      c:"#ff4444",top:"30px",left:"22px"},
+    {id:"wt-shn", lbl:"Neutro",    c:"#888",   top:"65px",left:"22px"},
+    {id:"wt-shr", lbl:"Resist.+",  c:"#ff4444",top:"30px",left:"192px"},
+    {id:"wt-shg", lbl:"GND",       c:"#888",   top:"65px",left:"192px"},
+    {id:"wt-shrc",lbl:"Press. In", c:"#0EA5E9",top:"105px",left:"192px"},
+    {id:"wt-shps",lbl:"Pressost.", c:"#0EA5E9",top:"105px",left:"107px"},
+  ],
+  wireGroups:[{lbl:"ENTRADA",side:"left",top:"12px",left:"12px"},{lbl:"RESISTÊNCIA",side:"right",top:"12px",right:"12px"},{lbl:"PRESSOSTAT",side:"right",bottom:"12px",right:"12px"}],
+  rShell:rShower,rPlug:()=>plugHtml('chuveiro','🚿'),
+},
+radio:{
+  name:"Rádio AM/FM",icon:"📻",color:"#D97706",diff:"Avançado",
+  guideTitle:"Rádio AM/FM",gpSub:"Montar · Cabear · Ligar",
+  sIco:"📻",sTtl:"Rádio Montado!",
+  sMsg:"Rádio pronto! A antena capta ondas EM, o circuito LC seleciona a estação e o amplificador faz o alto-falante vibrar.",
+  sFact:"Marconi transmitiu o primeiro sinal de rádio em 1895. Tesla também desenvolveu a tecnologia — a disputa pela patente durou décadas!",
+  curios:[
+    {i:"📡",t:"AM (Amplitude Modulation): o áudio modula a amplitude da onda portadora. Alcance maior à noite, mais ruído."},
+    {i:"🎵",t:"FM (Frequency Modulation): o áudio modula a frequência. Edwin Armstrong inventou em 1933 — muito mais resistente a ruídos."},
+    {i:"🔊",t:"Amplificador classe AB ou D multiplica potência. O transistor de saída pode gerar 50W de um sinal de microvolt."},
+    {i:"🧲",t:"Antena telescópica transforma ondas EM em tensão elétrica — pesca elétrons do ar movidos pelo campo eletromagnético."},
+    {i:"⚡",t:"Circuito LC: frequência de ressonância f = 1/(2π√LC). Girar o dial muda C e sintoniza a frequência desejada."},
+    {i:"🌍",t:"Rádio AM viaja milhares de km à noite — ondas médias refletem na ionosfera e chegam a outros continentes."},
+    {i:"📻",t:"Chip TEF6686 em rádios modernos faz tudo: sintoniza AM/FM, demodula, controla volume — substitui dezenas de componentes."},
+    {i:"🔋",t:"RDS: rádios FM transmitem dados digitais escondidos no sinal — nome da estação, música e horário no display."},
+  ],
+  parts:[
+    {id:"rd-a",name:"Antena",ico:"📡",tag:"Telescópica",c:"#D97706",ck:"#92400e",slot:"rd-a",tip:"Antena λ/4: comprimento ideal = 75cm para FM 100MHz. Comprimento = comprimento de onda ÷ 4."},
+    {id:"rd-t",name:"Sintonizador",ico:"🎚️",tag:"Circuito LC",c:"#7C3AED",ck:"#4c1d95",slot:"rd-t",tip:"Capacitor variável + indutor: girando o dial muda C, altera a ressonância e seleciona a estação."},
+    {id:"rd-s",name:"Alto-Falante",ico:"🔊",tag:"8Ω 2W",c:"#059669",ck:"#064e3b",slot:"rd-s",tip:"Full-range de 3 polegadas: bobina de voz no gap magnético de ferrite converte corrente em vibração mecânica."},
+    {id:"rd-d",name:"Display+MCU",ico:"🖥️",tag:"LCD+CPU",c:"#0891B2",ck:"#0e4e6a",slot:"rd-d",tip:"MCU + LCD 16×2 mostram frequência e RDS. Gerencia memória de 20 estações predefinidas."},
+  ],
+  wires:[
+    {id:"w1",from:"wt-rl",to:"wt-ra",lbl:"Alimentação",c:"#ff4444"},
+    {id:"w2",from:"wt-rn",to:"wt-rg",lbl:"Negativo",   c:"#888"},
+    {id:"w3",from:"wt-rs",to:"wt-rsp",lbl:"Sinal Áudio",c:"#D97706"},
+  ],
+  wireNodes:[
+    {id:"wt-rl", lbl:"VCC+",    c:"#ff4444",top:"30px",left:"22px"},
+    {id:"wt-rn", lbl:"GND",     c:"#888",   top:"65px",left:"22px"},
+    {id:"wt-ra", lbl:"Amp In",  c:"#ff4444",top:"30px",left:"192px"},
+    {id:"wt-rg", lbl:"GND",     c:"#888",   top:"65px",left:"192px"},
+    {id:"wt-rsp",lbl:"Spk+",    c:"#D97706",top:"105px",left:"192px"},
+    {id:"wt-rs", lbl:"Sinal",   c:"#D97706",top:"105px",left:"107px"},
+  ],
+  wireGroups:[{lbl:"FONTE",side:"left",top:"12px",left:"12px"},{lbl:"AMPLIF.",side:"right",top:"12px",right:"12px"},{lbl:"SPEAKER",side:"right",bottom:"12px",right:"12px"}],
+  rShell:rRadio,rPlug:()=>plugHtml('rádio','📻'),
+},
+};
+
+/* ══ SHELL RENDERERS ══════════════════════════════════ */
+function SL(id,lbl,w,h,x=''){
+  return`<div class="slot-zone" id="${id}" data-slot="${id}" style="width:${w};height:${h}px;${x}">${lbl}<div class="slot-label">${id.toUpperCase()}</div></div>`;
+}
+function rRemote(){return`<div class="sh-remote" id="pb">${SL('sr-s','Visor LCD','100%',50)}${SL('sr-b','Pilhas','100%',38)}${SL('sr-k','Teclado','100%',48)}<div style="width:68%;height:4px;background:rgba(255,255,255,.07);border-radius:2px"></div>${SL('sr-i','LED IR','44px',44,'border-radius:50%;')}</div>`}
+function rTV(){return`<div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div class="sh-tv" id="pb">${SL('tv-p','Painel LCD','100%',76)}<div style="display:flex;gap:7px;width:100%">${SL('tv-s','Alto-Fal.','44%',42)}${SL('tv-b','Placa Mãe','53%',42)}</div>${SL('tv-f','Fonte PSU','100%',34)}</div><div class="tv-stand"></div><div class="tv-base"></div></div>`}
+function rCoffee(){return`<div class="sh-coffee" id="pb"><div style="width:100%;background:#3a2e1e;border-radius:7px;padding:7px;display:flex;flex-direction:column;gap:5px;align-items:center">${SL('cf-t','Reservatório','106px',50)}${SL('cf-b','Boiler','100%',42)}</div>${SL('cf-f','Porta-Filtro','82px',50)}${SL('cf-p','Bomba 9bar','100%',38)}<div style="width:calc(100% + 22px);height:9px;background:#150e04;border-radius:0 0 5px 5px;margin:-6px -11px 0"></div></div>`}
+function rFridge(){return`<div class="sh-fridge" id="pb"><div class="fr-top"><div style="font-size:.55rem;color:#7a8fa0;font-family:'Space Mono'">COMPARTIMENTO</div>${SL('fr-f','Ventilador','100%',40)}${SL('fr-s','Prateleiras','100%',46)}</div><div class="fr-bot"><div style="font-size:.55rem;color:#7a8fa0;font-family:'Space Mono'">SISTEMA TÉCNICO</div>${SL('fr-c','Compressor','100%',44)}${SL('fr-t','Termostato','100%',36)}</div></div>`}
+function rStove(){return`<div class="sh-stove" id="pb"><div class="st-top"><div style="font-size:.55rem;color:rgba(255,255,255,.28);font-family:'Space Mono'">SUPERFÍCIE</div><div style="display:flex;gap:5px;width:100%">${SL('st-g','Vitrocerâm.','59%',56)}${SL('st-r','Resistor','38%',56)}</div></div><div class="st-ctrl"><div style="font-size:.55rem;color:#888;font-family:'Space Mono'">CONTROLES</div><div style="display:flex;gap:5px;width:100%">${SL('st-k','Botões','59%',42)}${SL('st-t','Bandeja','38%',42)}</div></div></div>`}
+function rMicro(){return`<div class="sh-micro" id="pb"><div class="mc-win"><div style="font-size:.52rem;color:rgba(255,255,255,.28);font-family:'Space Mono'">CÂMARA</div>${SL('mc-m','Magnetron','100%',50)}${SL('mc-t','Prato','100%',42)}</div><div class="mc-ctrl"><div style="font-size:.52rem;color:rgba(255,255,255,.28);font-family:'Space Mono'">CTRL</div>${SL('mc-c','Painel','100%',48)}${SL('mc-d','Porta','100%',44)}</div></div>`}
+function rShower(){return`<div class="sh-shower" id="pb"><div class="sh-top"><div style="font-size:.55rem;color:#5a8fa0;font-family:'Space Mono'">AQUECIMENTO</div>${SL('sh-r','Resistência','100%',48)}${SL('sh-p','Pressostat','100%',42)}</div><div class="sh-bot"><div style="font-size:.55rem;color:#5a8fa0;font-family:'Space Mono'">CONTROLE + SAÍDA</div>${SL('sh-s','Seletor Temp.','100%',42)}${SL('sh-h','Crivo','100%',44)}</div></div>`}
+function rRadio(){return`<div class="sh-radio" id="pb"><div class="rd-top"><div style="font-size:.55rem;color:#8a7a50;font-family:'Space Mono'">RECEPÇÃO</div><div style="display:flex;gap:5px;width:100%">${SL('rd-a','Antena','44%',54)}${SL('rd-t','Sintoni.','53%',54)}</div></div><div class="rd-bot">${SL('rd-d','Display+MCU','100%',44)}${SL('rd-s','Alto-Falante','100%',44)}</div></div>`}
+
+function plugHtml(name,ico){
+  return`<div style="display:flex;flex-direction:column;align-items:center;gap:22px;padding:20px">
+    <div style="font-size:.76rem;color:var(--ink2);font-family:'Space Mono';text-align:center">Hardware montado e fios conectados!</div>
+    <div style="display:flex;align-items:center;gap:28px">
+      <div style="text-align:center"><div style="font-size:3.5rem">${ico}</div><div style="font-size:.6rem;color:var(--ink3);font-family:'Space Mono';margin-top:4px">${name.toUpperCase()}</div></div>
+      <div style="font-size:1.8rem;color:var(--ink3)">→</div>
+      <div class="plug-zone" id="plug-out" style="width:88px;height:88px;border-radius:12px" onclick="doPlug()">
+        <span class="pz-ico">🔌</span><span style="font-size:.56rem">TOMADA</span>
+      </div>
+    </div>
+    <div style="font-size:.72rem;color:var(--ink3);text-align:center">Clique na tomada para energizar o ${name}</div>
+  </div>`;
+}
+
+/* ══ WIRE STAGE RENDERER ══════════════════════════════
+   Click-to-connect: click terminal A (glows amber),
+   then click terminal B — wire is drawn if pair matches.
+   Sequence must be followed: wire[0] first, then wire[1], etc.
+═══════════════════════════════════════════════════════ */
+function buildWireStage(){
+  const p=proj;
+  // Build node elements
+  const nodesHtml=p.wireNodes.map(n=>{
+    return`<div class="tnode" id="${n.id}" data-lbl="${n.lbl}" style="--tc:${n.c};top:${n.top};left:${n.left}" onclick="tnClick(this)"></div>`;
+  }).join('');
+  // Group labels inside the board
+  const groupsHtml=p.wireGroups.map(g=>{
+    let s='position:absolute;';
+    if(g.top)s+=`top:${g.top};`;
+    if(g.bottom)s+=`bottom:${g.bottom};`;
+    if(g.left)s+=`left:${g.left};`;
+    if(g.right)s+=`right:${g.right};`;
+    return`<div class="t-lbl" style="${s}">${g.lbl}</div>`;
+  }).join('');
+  // Wire list rows
+  const rowsHtml=p.wires.map((w,i)=>{
+    const cls=i===0?'active':'';
+    return`<div class="wrow ${cls}" id="wr-${w.id}" style="--wc:${w.c}">
+      <div class="wdot"></div>
+      <div class="wline"></div>
+      <span class="wtxt">${w.lbl}</span>
+      <span class="wchk" id="wck-${w.id}">○</span>
+    </div>`;
+  }).join('');
+
+  return`<div class="wire-wrap">
+    <div class="wire-diagram">
+      <div class="wire-diagram-title">Diagrama Elétrico — ${p.name}</div>
+      <div class="wire-board" id="wireboard" style="width:260px;height:150px">
+        <canvas id="wbc" style="position:absolute;inset:0;pointer-events:none;z-index:5" width="260" height="150"></canvas>
+        ${groupsHtml}${nodesHtml}
+      </div>
+    </div>
+    <div class="wire-list">
+      <div class="wire-list-title">Sequência de Conexão</div>
+      ${rowsHtml}
+    </div>
+  </div>`;
+}
+
+/* ══ STATE ════════════════════════════════════════════ */
+let proj=null,pkey=null;
+let doneSlots=new Set(),doneWires=new Set(),wireSrc=null,plugged=false;
+let cIdx=0,dragPart=null,doneProjs=new Set();
+let mode='assemble';
+
+/* ══ NAVIGATION ═══════════════════════════════════════ */
+function leaveSplash(){document.getElementById('splash').classList.add('out')}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  ['home','asm','about'].forEach(n=>{
+    const b=document.getElementById('nl-'+n);
+    if(b)b.classList.toggle('active',id===n);
+  });
+  sCk();
+}
+function goHome(){showScreen('home')}
+function goAbout(){showScreen('about')}
+function goAsm(){showScreen('asm')}
+
+/* ══ HOME GRID ════════════════════════════════════════ */
+function buildGrid(){
+  const g=document.getElementById('pgrid');g.innerHTML='';
+  Object.entries(P).forEach(([key,p])=>{
+    const done=doneProjs.has(key);
+    const c=document.createElement('div');
+    c.className='pc';c.style.setProperty('--c',p.color);
+    c.innerHTML=`${done?'<div class="pc-badge">✓ Completo</div>':''}
+      <span class="pe">${p.icon}</span><h3>${p.name}</h3>
+      <p>${p.curios[0].t.substring(0,80)}…</p>
+      <div class="pc-meta"><span class="pc-diff">${p.diff}</span><span class="pc-parts">${p.parts.length} peças</span></div>`;
+    c.onclick=()=>loadProj(key);
+    g.appendChild(c);
+  });
+}
+
+/* ══ LOAD PROJECT ═════════════════════════════════════ */
+function loadProj(key){
+  pkey=key;proj=P[key];
+  doneSlots.clear();doneWires.clear();wireSrc=null;plugged=false;mode='assemble';
+  document.getElementById('gpTtl').textContent=proj.guideTitle;
+  document.getElementById('gpSub').textContent=proj.gpSub;
+  cIdx=0;renderGuide();renderCurio();
+  setMode('assemble');updateProg();goAsm();
+}
+
+/* ══ MODE CONTROLLER (sequential lock) ═══════════════ */
+function setMode(m){
+  if(!proj)return;
+  if(m==='wire'&&doneSlots.size<proj.parts.length){showTip(document.getElementById('stgCnt'),'⚠️ Complete a montagem das peças primeiro!',true);sErr();return}
+  if(m==='plug'&&doneWires.size<proj.wires.length){showTip(document.getElementById('stgCnt'),'⚠️ Conecte todos os fios primeiro!',true);sErr();return}
+  mode=m;
+  ['a','w','p'].forEach(t=>document.getElementById('tab-'+t).classList.remove('active','locked'));
+  document.getElementById('tab-'+m[0]).classList.add('active');
+  if(m==='assemble'){
+    if(doneSlots.size<proj.parts.length){document.getElementById('tab-w').classList.add('locked');document.getElementById('tab-p').classList.add('locked')}
+    else if(doneWires.size<proj.wires.length){document.getElementById('tab-p').classList.add('locked')}
+  } else if(m==='wire'){
+    if(doneWires.size<proj.wires.length){document.getElementById('tab-p').classList.add('locked')}
+  }
+  // update lock icons
+  document.getElementById('lk-w').textContent=doneSlots.size>=proj.parts.length?'':'🔒';
+  document.getElementById('lk-p').textContent=doneWires.size>=proj.wires.length?'':'🔒';
+  const hint=document.getElementById('stHint');
+  hint.style.display='none';
+  document.getElementById('wDoneBtn').classList.remove('show');
+  clearCanvas();
+  if(m==='assemble'){
+    document.getElementById('ptray').style.display='';
+    renderAssembleStage();renderTray();
+    document.getElementById('wsTtl').textContent=`Montar: ${proj.name}`;
+    document.getElementById('wsDsc').textContent='Arraste cada peça para o encaixe correto na estrutura.';
+  } else if(m==='wire'){
+    document.getElementById('ptray').style.display='none';
+    document.getElementById('stgCnt').innerHTML=buildWireStage();
+    wireSrc=null;
+    restoreWireDrawings();
+    updateWireRows();
+    hint.style.display='block';
+    hint.textContent='Clique num terminal → ele acende → clique no destino correto';
+    document.getElementById('wsTtl').textContent='Conectar os Fios';
+    document.getElementById('wsDsc').textContent='Clique num terminal de origem (acende em âmbar) e depois no terminal de destino correto.';
+    if(doneWires.size>=proj.wires.length)document.getElementById('wDoneBtn').classList.add('show');
+  } else if(m==='plug'){
+    document.getElementById('ptray').style.display='none';
+    document.getElementById('stgCnt').innerHTML=proj.rPlug();
+    clearCanvas();
+    if(plugged){const pz=document.getElementById('plug-out');if(pz){pz.classList.add('plugged');pz.innerHTML='<span class="pz-ico">✅</span><span style="font-size:.56rem;font-weight:700;color:var(--green)">LIGADO!</span>'}}
+    hint.style.display='block';hint.textContent='Clique na tomada para energizar o aparelho';
+    document.getElementById('wsTtl').textContent='Ligar na Tomada';
+    document.getElementById('wsDsc').textContent='Com hardware montado e fios conectados, ligue na tomada!';
+  }
+  updateStepNum();renderGuide();sCk();
+}
+
+/* ══ ASSEMBLE ═════════════════════════════════════════ */
+function renderAssembleStage(){
+  document.getElementById('stgCnt').innerHTML=proj.rShell();
+  clearCanvas();setupSlots();
+  doneSlots.forEach(sid=>{
+    const p=proj.parts.find(x=>x.slot===sid);
+    if(p)fillSlot(document.getElementById(sid),p,false);
+  });
+}
+function renderTray(){
+  const t=document.getElementById('trayParts');t.innerHTML='';
+  proj.parts.forEach(p=>{
+    const el=document.createElement('div');
+    el.className='part'+(doneSlots.has(p.slot)?' used':'');
+    el.id=p.id;el.draggable=true;
+    el.style.setProperty('--c',p.c);el.style.setProperty('--ck',p.ck);
+    el.innerHTML=`<span class="p-ico">${p.ico}</span><span class="p-name">${p.name}</span><span class="p-tag">${p.tag}</span>`;
+    el.addEventListener('dragstart',e=>{dragPart=p;el.classList.add('dragging');e.dataTransfer.effectAllowed='move'});
+    el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+    el.addEventListener('touchstart',()=>{dragPart=p;el.classList.add('dragging')},{passive:true});
+    el.addEventListener('touchend',e=>{
+      el.classList.remove('dragging');
+      const touch=e.changedTouches[0];
+      const tgt=document.elementFromPoint(touch.clientX,touch.clientY);
+      const sl=tgt?.closest('.slot-zone');
+      if(sl)tryDrop(sl,dragPart);
+    });
+    t.appendChild(el);
+  });
+}
+function setupSlots(){
+  document.querySelectorAll('.slot-zone').forEach(sl=>{
+    sl.addEventListener('dragover',e=>{e.preventDefault();if(!sl.classList.contains('filled'))sl.classList.add('over')});
+    sl.addEventListener('dragleave',()=>sl.classList.remove('over'));
+    sl.addEventListener('drop',e=>{e.preventDefault();sl.classList.remove('over');if(dragPart)tryDrop(sl,dragPart)});
+  });
+}
+function tryDrop(sl,p){
+  if(sl.classList.contains('filled'))return;
+  const sid=sl.dataset.slot||sl.id;
+  if(sid===p.slot){snapPart(sl,p)}
+  else{sl.classList.add('wrong');setTimeout(()=>sl.classList.remove('wrong'),350);showTip(sl,'❌ Peça errada! Tente outro encaixe.',true);sErr()}
+}
+function snapPart(sl,p){
+  fillSlot(sl,p,true);
+  const el=document.getElementById(p.id);if(el)el.classList.add('used');
+  doneSlots.add(p.slot);dragPart=null;
+  confetti(sl);showTip(sl,p.tip,false);sSnap();updateProg();renderGuide();
+  if(doneSlots.size>=proj.parts.length){
+    document.getElementById('tab-w').classList.remove('locked');
+    document.getElementById('lk-w').textContent='';
+    setTimeout(()=>showTip(sl,'✅ Todas as peças montadas! Vá para "Conectar Fios".',false),700);
+  }
+}
+function fillSlot(sl,p,anim){
+  if(anim)sl.classList.add('snapped');
+  sl.classList.add('filled');sl.style.borderColor=p.c;
+  const lbl=sl.querySelector('.slot-label')?.textContent||'';
+  sl.innerHTML=`<div style="display:flex;align-items:center;gap:6px;padding:0 7px;width:100%">
+    <span style="font-size:1.25rem">${p.ico}</span>
+    <div style="flex:1;min-width:0">
+      <div style="font-family:'Space Grotesk';font-weight:700;font-size:.68rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
+      <div style="font-family:'Space Mono';font-size:.55rem;color:${p.c}">${p.tag}</div>
+    </div>
+    <span style="color:var(--green);font-size:.82rem;flex-shrink:0">✓</span>
+  </div><div class="slot-label" style="color:${p.c}">${lbl}</div>`;
+}
+
+/* ══ CLICK-TO-CONNECT WIRING ═══════════════════════════
+   tnClick handles all terminal clicks.
+   Phase 1: no selection — select this node (amber glow)
+   Phase 2: selection exists — check if this forms a valid
+   pair for the NEXT pending wire in sequence.
+   Valid   → draw wire, mark done, advance to next
+   Invalid → flash red, clear selection, show hint
+═══════════════════════════════════════════════════════ */
+function tnClick(node){
+  if(node.classList.contains('wired'))return;
+  if(!wireSrc){
+    // Phase 1 — select
+    wireSrc=node;
+    node.classList.add('sel');
+    document.getElementById('wsDsc').textContent=`"${node.dataset.lbl}" selecionado — clique no terminal de destino`;
+    sConn();
+  } else {
+    if(wireSrc===node){
+      // deselect self
+      wireSrc.classList.remove('sel');wireSrc=null;return;
+    }
+    // Phase 2 — try to connect
+    const nextW=proj.wires.find(w=>!doneWires.has(w.id));
+    if(!nextW){wireSrc.classList.remove('sel');wireSrc=null;return}
+    const ok=(nextW.from===wireSrc.id&&nextW.to===node.id)||
+             (nextW.from===node.id&&nextW.to===wireSrc.id);
+    if(ok){
+      // Success — draw wire
+      doneWires.add(nextW.id);
+      wireSrc.classList.remove('sel');wireSrc.classList.add('wired');
+      node.classList.add('wired');
+      drawWireOnBoard(wireSrc,node,nextW.c,nextW.lbl);
+      wireSrc=null;sConn();
+      // Update row
+      const row=document.getElementById('wr-'+nextW.id);
+      const chk=document.getElementById('wck-'+nextW.id);
+      if(row){row.classList.remove('active');row.classList.add('done')}
+      if(chk)chk.textContent='✅';
+      // Activate next row
+      const nxtW=proj.wires.find(w=>!doneWires.has(w.id));
+      if(nxtW){const nr=document.getElementById('wr-'+nxtW.id);if(nr)nr.classList.add('active')}
+      showTip(node,`✅ Fio "${nextW.lbl}" conectado!`,false);
+      updateProg();renderGuide();
+      if(doneWires.size>=proj.wires.length){
+        document.getElementById('wDoneBtn').classList.add('show');
+        document.getElementById('wsDsc').textContent='✅ Todos os fios conectados! Clique em "Fios Prontos".';
+        document.getElementById('tab-p').classList.remove('locked');
+        document.getElementById('lk-p').textContent='';
+      }
+    } else {
+      // Wrong — flash red, reset
+      const old=wireSrc;
+      old.classList.remove('sel');
+      node.classList.add('bad');
+      old.classList.add('bad');
+      setTimeout(()=>{node.classList.remove('bad');old.classList.remove('bad')},420);
+      wireSrc=null;
+      const exp=proj.wires.find(w=>!doneWires.has(w.id));
+      showTip(node,`❌ Par errado! Próximo fio esperado: "${exp?.lbl||''}"`,true);
+      sErr();
+    }
+  }
+}
+
+/* draw wire on the small in-board canvas */
+function drawWireOnBoard(a,b,color,lbl){
+  const board=document.getElementById('wireboard');
+  const cv=document.getElementById('wbc');
+  if(!board||!cv)return;
+  const br=board.getBoundingClientRect();
+  const ar=a.getBoundingClientRect(),bR=b.getBoundingClientRect();
+  const x1=ar.left-br.left+ar.width/2,y1=ar.top-br.top+ar.height/2;
+  const x2=bR.left-br.left+bR.width/2,y2=bR.top-br.top+bR.height/2;
+  const ctx=cv.getContext('2d');
+  ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.lineCap='round';ctx.setLineDash([]);
+  const mx=(x1+x2)/2;
+  ctx.beginPath();ctx.moveTo(x1,y1);
+  ctx.bezierCurveTo(mx,y1+20,mx,y2+20,x2,y2);
+  ctx.stroke();
+  // label badge
+  const bx=mx,by=(y1+y2)/2+20;
+  ctx.font='bold 8px Inter,sans-serif';
+  const tw=ctx.measureText(lbl).width;
+  ctx.fillStyle='rgba(28,28,46,.75)';
+  ctx.beginPath();ctx.roundRect(bx-tw/2-4,by-7,tw+8,14,3);ctx.fill();
+  ctx.fillStyle='white';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(lbl,bx,by);
+}
+function restoreWireDrawings(){
+  doneWires.forEach(wid=>{
+    const w=proj.wires.find(x=>x.id===wid);
+    if(!w)return;
+    const a=document.getElementById(w.from),b=document.getElementById(w.to);
+    if(a)a.classList.add('wired');if(b)b.classList.add('wired');
+    drawWireOnBoard(a,b,w.c,w.lbl);
+  });
+}
+function updateWireRows(){
+  const done=[...doneWires];
+  proj.wires.forEach((w,i)=>{
+    const row=document.getElementById('wr-'+w.id);
+    const chk=document.getElementById('wck-'+w.id);
+    if(!row)return;
+    row.classList.remove('done','active');
+    if(done.includes(w.id)){row.classList.add('done');if(chk)chk.textContent='✅'}
+    else if(proj.wires.indexOf(w)===done.length){row.classList.add('active');if(chk)chk.textContent='○'}
+  });
+}
+function finishWiring(){
+  if(doneWires.size<proj.wires.length)return;
+  sSnap();setMode('plug');
+}
+
+/* ══ PLUG ═════════════════════════════════════════════ */
+function doPlug(){
+  const pz=document.getElementById('plug-out');
+  if(!pz||plugged)return;
+  plugged=true;pz.classList.add('plugged');
+  pz.innerHTML='<span class="pz-ico">✅</span><span style="font-size:.56rem;font-weight:700;color:var(--green)">LIGADO!</span>';
+  sPlug();updateProg();renderGuide();setTimeout(showSuccess,700);
+}
+
+/* ══ TIP BUBBLE ═══════════════════════════════════════ */
+function showTip(el,text,isErr){
+  document.querySelectorAll('.tip').forEach(t=>t.remove());
+  const tip=document.createElement('div');
+  tip.className='tip'+(isErr?' err':'');
+  tip.innerHTML=`<button class="tip-x" onclick="this.parentElement.remove()">✕</button>${isErr?'❌':'💡'} ${text}`;
+  const stage=document.getElementById('stage');
+  const sr=stage.getBoundingClientRect(),er=el.getBoundingClientRect();
+  tip.style.cssText=`position:absolute;left:${Math.max(4,Math.min(er.left-sr.left,sr.width-215))}px;top:${Math.max(4,er.top-sr.top-76)}px;z-index:300;`;
+  stage.appendChild(tip);
+  if(isErr)setTimeout(()=>tip.remove(),2800);
+  else setTimeout(()=>tip.remove(),5000);
+}
+
+/* ══ CONFETTI ═════════════════════════════════════════ */
+function confetti(el){
+  const cols=['#E63946','#3B82C4','#2A9D8F','#E9A23B','#7C3AED','#059669'];
+  const stage=document.getElementById('stage');
+  const sr=stage.getBoundingClientRect(),er=el.getBoundingClientRect();
+  const cx=er.left-sr.left+er.width/2,cy=er.top-sr.top;
+  for(let i=0;i<12;i++){
+    const p=document.createElement('div');p.className='cfp';
+    p.style.cssText=`left:${cx+(Math.random()-.5)*55}px;top:${cy}px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-delay:${Math.random()*.18}s;transform:rotate(${Math.random()*360}deg)`;
+    stage.appendChild(p);setTimeout(()=>p.remove(),950);
+  }
+}
+
+/* ══ CANVAS ═══════════════════════════════════════════ */
+function clearCanvas(){
+  const c=document.getElementById('wc'),s=document.getElementById('stage');
+  if(c&&s){c.width=s.clientWidth;c.height=s.clientHeight}
+}
+window.addEventListener('resize',clearCanvas);
+
+/* ══ GUIDE + PROGRESS ═════════════════════════════════ */
+function renderGuide(){
+  if(!proj)return;
+  const con=document.getElementById('gpSteps');con.innerHTML='';
+  [{lbl:'🧩 Montar Peças',done:doneSlots.size>=proj.parts.length,active:mode==='assemble'},
+   {lbl:'⚡ Conectar Fios',done:doneWires.size>=proj.wires.length,active:mode==='wire'},
+   {lbl:'🔌 Ligar na Tomada',done:plugged,active:mode==='plug'}
+  ].forEach(s=>{
+    const el=document.createElement('div');
+    el.className=`gp-step ${s.done?'done':s.active?'active':''}`;
+    el.style.setProperty('--c',proj.color);
+    el.innerHTML=`<h4><div class="gp-chk"></div><span>${s.lbl}</span></h4>`;
+    con.appendChild(el);
+  });
+  if(mode==='assemble'){
+    proj.parts.forEach((p,i)=>{
+      const done=doneSlots.has(p.slot),active=!done&&doneSlots.size===i;
+      const el=document.createElement('div');
+      el.className=`gp-step ${done?'done':active?'active':''}`;
+      el.style.setProperty('--c',p.c);
+      el.innerHTML=`<h4><div class="gp-chk"></div><span>${p.ico} ${p.name}</span></h4>
+        <p>${active?`← Arraste "${p.name}" para o encaixe correto`:done?'Instalado ✓':'Aguardando…'}</p>`;
+      con.appendChild(el);
+      if(active){
+        document.getElementById('wsNum').textContent=String(i+1).padStart(2,'0');
+        document.getElementById('wsNum').classList.add('lit');
+        document.getElementById('wsTtl').textContent=`Passo ${i+1}: ${p.name}`;
+        document.getElementById('wsDsc').textContent=p.tip;
+      }
+    });
+  }
+  if(mode==='wire'){
+    const nxt=proj.wires.find(w=>!doneWires.has(w.id));
+    if(nxt){
+      const el=document.createElement('div');el.className='gp-step active';el.style.setProperty('--c',nxt.c);
+      el.innerHTML=`<h4><div class="gp-chk"></div><span>Próximo fio: ${nxt.lbl}</span></h4>
+        <p>Clique em qualquer terminal do par e depois no outro.</p>`;
+      con.appendChild(el);
+    }
+  }
+}
+function updateStepNum(){
+  const n=document.getElementById('wsNum');
+  n.textContent={assemble:'01',wire:'02',plug:'03'}[mode];n.classList.add('lit');
+}
+function updateProg(){
+  if(!proj)return;
+  const total=proj.parts.length+proj.wires.length+1;
+  const done=doneSlots.size+doneWires.size+(plugged?1:0);
+  const pct=Math.round(done/total*100);
+  document.getElementById('navProg').style.width=pct+'%';
+  document.getElementById('npTxt').textContent=pct+'%';
+}
+
+/* ══ CURIOSIDADES ═════════════════════════════════════ */
+function renderCurio(){
+  if(!proj)return;
+  const list=proj.curios,c=list[cIdx];
+  const card=document.getElementById('curioCard');
+  card.classList.add('fade');
+  setTimeout(()=>{
+    card.innerHTML=`<span class="curio-ico">${c.i}</span><span>${c.t}</span>`;
+    card.classList.remove('fade');
+  },200);
+  document.getElementById('cdots').innerHTML=list.map((_,i)=>`<div class="cdot ${i===cIdx?'on':''}"></div>`).join('');
+}
+function nextC(){if(!proj)return;cIdx=(cIdx+1)%proj.curios.length;renderCurio();sCk()}
+function prevC(){if(!proj)return;cIdx=(cIdx-1+proj.curios.length)%proj.curios.length;renderCurio();sCk()}
+setInterval(()=>{if(proj&&!document.getElementById('suc-ov').classList.contains('show'))nextC()},9000);
+
+/* ══ SUCCESS ══════════════════════════════════════════ */
+function showSuccess(){
+  sWin();doneProjs.add(pkey);buildGrid();
+  document.getElementById('sIco').textContent=proj.sIco;
+  document.getElementById('sTtl').textContent=proj.sTtl;
+  document.getElementById('sMsg').textContent=proj.sMsg;
+  document.getElementById('sFact').innerHTML=`<strong>💡 Curiosidade Final</strong> ${proj.sFact}`;
+  document.getElementById('suc-ov').classList.add('show');
+}
+function restartProj(){
+  document.getElementById('suc-ov').classList.remove('show');
+  if(pkey)loadProj(pkey);
+}
+
+/* ══ INIT ═════════════════════════════════════════════ */
+buildGrid();
+// Click background of stage to cancel wire selection
+document.getElementById('stage').addEventListener('click',e=>{
+  if(mode==='wire'&&wireSrc&&!e.target.classList.contains('tnode')){
+    wireSrc.classList.remove('sel');wireSrc=null;
+    document.getElementById('wsDsc').textContent='Clique num terminal de origem para iniciar a conexão.';
+  }
+});
+</script>
+</body>
+</html>
